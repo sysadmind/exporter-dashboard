@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T03:11:56.492201662Z",
+  "generated_at": "2026-12-15T04:06:24.576307767Z",
   "repos": [
     {
       "owner": "prometheus-community",
@@ -106,7 +106,7 @@
       "fork": false,
       "language": "Mustache",
       "description": "Prometheus community Helm charts",
-      "pushed_at": "2026-12-15T03:10:33Z",
+      "pushed_at": "2026-12-15T03:16:54Z",
       "included": false,
       "reason": "name does not end in _exporter or -exporter"
     },
@@ -941,7 +941,7 @@
       "fork": false,
       "language": "Go",
       "description": "The Prometheus monitoring system and time series database.",
-      "pushed_at": "2026-12-14T19:44:32Z",
+      "pushed_at": "2026-12-15T04:03:20Z",
       "included": false,
       "reason": "name does not end in _exporter or -exporter"
     },
