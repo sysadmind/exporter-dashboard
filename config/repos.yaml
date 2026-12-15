@@ -1,0 +1,17 @@
+# Orgs to scan. Every non-archived, non-fork repo whose name ends in
+# _exporter or -exporter is collected.
+orgs:
+  - prometheus-community
+  - prometheus
+
+# Full names (owner/name) to collect even though discovery wouldn't pick them.
+include: []
+
+# Full names to drop even though discovery picks them.
+exclude: []
+
+# Repos you maintain; the page can filter to these. Collected even if
+# discovery wouldn't find them.
+mine:
+  - prometheus-community/postgres_exporter
+  - prometheus-community/elasticsearch_exporter

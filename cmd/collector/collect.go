@@ -1,0 +1,198 @@
+package main
+
+import (
+	"context"
+	"sort"
+	"time"
+)
+
+// Age buckets in days: <30, 30-90, 91-365, >365.
+var bucketNames = []string{"under_30", "30_90", "91_365", "over_365"}
+
+type Stats struct {
+	Count     int            `json:"count"`
+	MedianAge *float64       `json:"median_age_days"` // null when there are none
+	OldestAge *float64       `json:"oldest_age_days"`
+	Buckets   map[string]int `json:"buckets"`
+}
+
+type Release struct {
+	Tag         string    `json:"tag"`
+	PublishedAt time.Time `json:"published_at"`
+	AgeDays     float64   `json:"age_days"`
+}
+
+type RepoResult struct {
+	Owner         string         `json:"owner"`
+	Name          string         `json:"name"`
+	Mine          bool           `json:"mine"`
+	DefaultBranch string         `json:"default_branch,omitempty"`
+	PRs           *Stats         `json:"prs,omitempty"`         // human, non-draft
+	DraftPRs      *Stats         `json:"draft_prs,omitempty"`   // human drafts
+	BotPRs        *Stats         `json:"bot_prs,omitempty"`     // bot PRs, drafts included
+	BotAuthors    map[string]int `json:"bot_authors,omitempty"` // bot login -> open PR count
+	Issues        *Stats         `json:"issues,omitempty"`
+	LastRelease   *Release       `json:"last_release"` // null: none, or unknown
+	Error         string         `json:"error,omitempty"`
+}
+
+type item struct {
+	Number    int       `json:"number"`
+	CreatedAt time.Time `json:"createdAt"`
+	IsDraft   bool      `json:"isDraft"`
+	Author    *struct {
+		Login    string `json:"login"`
+		Typename string `json:"__typename"`
+	} `json:"author"`
+}
+
+type connection struct {
+	TotalCount int    `json:"totalCount"`
+	Nodes      []item `json:"nodes"`
+	PageInfo   struct {
+		HasNextPage bool   `json:"hasNextPage"`
+		EndCursor   string `json:"endCursor"`
+	} `json:"pageInfo"`
+}
+
+const repoQuery = `
+query($owner: String!, $name: String!) {
+  repository(owner: $owner, name: $name) {
+    defaultBranchRef { name }
+    latestRelease { tagName publishedAt }
+  }
+}`
+
+const prQuery = `
+query($owner: String!, $name: String!, $after: String) {
+  repository(owner: $owner, name: $name) {
+    pullRequests(states: OPEN, first: 100, after: $after) {
+      totalCount
+      pageInfo { hasNextPage endCursor }
+      nodes { number createdAt isDraft author { login __typename } }
+    }
+  }
+}`
+
+const issueQuery = `
+query($owner: String!, $name: String!, $after: String) {
+  repository(owner: $owner, name: $name) {
+    issues(states: OPEN, first: 100, after: $after) {
+      totalCount
+      pageInfo { hasNextPage endCursor }
+      nodes { number createdAt author { login __typename } }
+    }
+  }
+}`
+
+func collectRepo(ctx context.Context, c *ghClient, owner, name string, now time.Time) (RepoResult, error) {
+	res := RepoResult{Owner: owner, Name: name}
+	vars := map[string]any{"owner": owner, "name": name}
+
+	var meta struct {
+		Repository struct {
+			DefaultBranchRef *struct{ Name string }
+			LatestRelease    *struct {
+				TagName     string    `json:"tagName"`
+				PublishedAt time.Time `json:"publishedAt"`
+			}
+		}
+	}
+	if err := c.query(ctx, repoQuery, vars, &meta); err != nil {
+		return res, err
+	}
+	if b := meta.Repository.DefaultBranchRef; b != nil {
+		res.DefaultBranch = b.Name
+	}
+	if r := meta.Repository.LatestRelease; r != nil {
+		res.LastRelease = &Release{Tag: r.TagName, PublishedAt: r.PublishedAt, AgeDays: days(now.Sub(r.PublishedAt))}
+	}
+
+	prs, err := fetchAll(ctx, c, prQuery, vars, func(d []byte) (connection, error) {
+		var v struct {
+			Repository struct{ PullRequests connection }
+		}
+		err := jsonUnmarshal(d, &v)
+		return v.Repository.PullRequests, err
+	})
+	if err != nil {
+		return res, err
+	}
+	issues, err := fetchAll(ctx, c, issueQuery, vars, func(d []byte) (connection, error) {
+		var v struct{ Repository struct{ Issues connection } }
+		err := jsonUnmarshal(d, &v)
+		return v.Repository.Issues, err
+	})
+	if err != nil {
+		return res, err
+	}
+
+	var human, draft, bot []time.Time
+	for _, p := range prs {
+		switch {
+		case isBot(p):
+			bot = append(bot, p.CreatedAt)
+			if res.BotAuthors == nil {
+				res.BotAuthors = map[string]int{}
+			}
+			res.BotAuthors[p.Author.Login]++
+		case p.IsDraft:
+			draft = append(draft, p.CreatedAt)
+		default:
+			human = append(human, p.CreatedAt)
+		}
+	}
+	var iss []time.Time
+	for _, i := range issues {
+		iss = append(iss, i.CreatedAt)
+	}
+	res.PRs = stats(human, now)
+	res.DraftPRs = stats(draft, now)
+	res.BotPRs = stats(bot, now)
+	res.Issues = stats(iss, now)
+	return res, nil
+}
+
+func isBot(i item) bool {
+	return i.Author != nil && i.Author.Typename == "Bot"
+}
+
+func days(d time.Duration) float64 {
+	return float64(int(d.Hours()/24*10)) / 10
+}
+
+func stats(created []time.Time, now time.Time) *Stats {
+	s := &Stats{Count: len(created), Buckets: map[string]int{}}
+	for _, n := range bucketNames {
+		s.Buckets[n] = 0
+	}
+	if len(created) == 0 {
+		return s
+	}
+	ages := make([]float64, len(created))
+	for i, t := range created {
+		a := now.Sub(t).Hours() / 24
+		ages[i] = a
+		switch whole := int(a); { // buckets are whole days
+		case whole < 30:
+			s.Buckets["under_30"]++
+		case whole <= 90:
+			s.Buckets["30_90"]++
+		case whole <= 365:
+			s.Buckets["91_365"]++
+		default:
+			s.Buckets["over_365"]++
+		}
+	}
+	sort.Float64s(ages)
+	med := ages[len(ages)/2]
+	if len(ages)%2 == 0 {
+		med = (ages[len(ages)/2-1] + ages[len(ages)/2]) / 2
+	}
+	oldest := ages[len(ages)-1]
+	med, oldest = round1(med), round1(oldest)
+	s.MedianAge, s.OldestAge = &med, &oldest
+	return s
+}
+
+func round1(f float64) float64 { return float64(int(f*10+0.5)) / 10 }

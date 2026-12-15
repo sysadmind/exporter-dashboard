@@ -1,0 +1,73 @@
+name: Nightly collect and deploy
+
+on:
+  schedule:
+    # Off the hour: scheduled runs at :00 are often delayed. Runs can still start late.
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+# Only one run at a time; a second run waits instead of racing on the push.
+concurrency:
+  group: nightly
+  cancel-in-progress: false
+
+permissions:
+  contents: write   # commit data/ back to the repo
+  pages: write      # deploy to GitHub Pages
+  id-token: write   # required by actions/deploy-pages
+
+jobs:
+  collect-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+
+      - name: Test
+        run: go test ./...
+
+      - name: Collect
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: go run ./cmd/collector
+
+      - name: Save history
+        run: |
+          mkdir -p data/history
+          cp data/latest.json "data/history/$(date -u +%F).json"
+
+      # Commits made with GITHUB_TOKEN do not trigger other workflows (including
+      # a Pages build), so the deploy below runs in this same job.
+      - name: Commit data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then
+            echo "no data changes"
+          else
+            git commit -m "Update data $(date -u +%F)"
+            git push
+          fi
+
+      - name: Build site
+        run: |
+          mkdir -p _site/data
+          cp web/index.html _site/
+          cp data/latest.json data/discovery.json _site/data/
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+      - name: Deploy
+        id: deploy
+        uses: actions/deploy-pages@v5

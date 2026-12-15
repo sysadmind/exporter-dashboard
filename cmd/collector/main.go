@@ -1,0 +1,164 @@
+// Command collector gathers open PR/issue and release data for the repos in
+// a config file and writes it as JSON.
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"flag"
+	"fmt"
+	"os"
+	"os/exec"
+	"path/filepath"
+	"sort"
+	"strings"
+	"time"
+
+	"gopkg.in/yaml.v3"
+)
+
+type config struct {
+	Orgs    []string `yaml:"orgs"`
+	Include []string `yaml:"include"`
+	Exclude []string `yaml:"exclude"`
+	Mine    []string `yaml:"mine"`
+}
+
+type output struct {
+	CollectedAt time.Time    `json:"collected_at"`
+	Failed      int          `json:"failed"`
+	Repos       []RepoResult `json:"repos"`
+}
+
+func main() {
+	cfgPath := flag.String("config", "config/repos.yaml", "repo list")
+	outPath := flag.String("out", "data/latest.json", "output file")
+	flag.Parse()
+
+	if err := run(*cfgPath, *outPath); err != nil {
+		fmt.Fprintln(os.Stderr, "error:", err)
+		os.Exit(1)
+	}
+}
+
+func run(cfgPath, outPath string) error {
+	raw, err := os.ReadFile(cfgPath)
+	if err != nil {
+		return err
+	}
+	var cfg config
+	if err := yaml.Unmarshal(raw, &cfg); err != nil {
+		return fmt.Errorf("parse %s: %w", cfgPath, err)
+	}
+
+	token, err := findToken()
+	if err != nil {
+		return err
+	}
+	client := &ghClient{token: token}
+	now := time.Now().UTC()
+	out := output{CollectedAt: now}
+
+	ctx := context.Background()
+	var decisions []Decision
+	for _, org := range cfg.Orgs {
+		repos, err := listOrgRepos(ctx, client, org)
+		if err != nil {
+			return fmt.Errorf("list %s: %w", org, err)
+		}
+		decisions = append(decisions, decide(repos, cfg.Include, cfg.Exclude, cfg.Mine)...)
+	}
+	var names []string
+	for _, d := range decisions {
+		if d.Included {
+			names = append(names, d.Full())
+		}
+	}
+	// include/mine entries from orgs we don't scan are collected as-is.
+	extras := extraRepos(decisions, cfg.Include, cfg.Mine)
+	excluded := map[string]bool{}
+	for _, e := range cfg.Exclude {
+		excluded[strings.ToLower(e)] = true
+	}
+	for _, e := range extras {
+		if !excluded[strings.ToLower(e)] {
+			names = append(names, e)
+		}
+	}
+	sort.Strings(names)
+	logRepoChanges(outPath, names)
+
+	mine := map[string]bool{}
+	for _, m := range cfg.Mine {
+		mine[strings.ToLower(m)] = true
+	}
+	for _, full := range names {
+		owner, name, ok := strings.Cut(full, "/")
+		if !ok {
+			return fmt.Errorf("bad repo %q, want owner/name", full)
+		}
+		res, err := collectRepo(ctx, client, owner, name, now)
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "%s: %v\n", full, err)
+			out.Failed++
+			res = RepoResult{Owner: owner, Name: name, Error: err.Error()}
+		}
+		res.Mine = mine[strings.ToLower(full)]
+		out.Repos = append(out.Repos, res)
+	}
+
+	if len(decisions) > 0 {
+		db, err := json.MarshalIndent(discoveryFile{GeneratedAt: now, Repos: decisions}, "", "  ")
+		if err != nil {
+			return err
+		}
+		if err := os.WriteFile(filepath.Join(filepath.Dir(outPath), "discovery.json"), append(db, '\n'), 0o644); err != nil {
+			return err
+		}
+	}
+
+	b, err := json.MarshalIndent(out, "", "  ")
+	if err != nil {
+		return err
+	}
+	return os.WriteFile(outPath, append(b, '\n'), 0o644)
+}
+
+// findToken uses GITHUB_TOKEN (set in Actions), falling back to `gh auth token`
+// for local runs.
+func findToken() (string, error) {
+	if t := os.Getenv("GITHUB_TOKEN"); t != "" {
+		return t, nil
+	}
+	if t := os.Getenv("GH_TOKEN"); t != "" {
+		return t, nil
+	}
+	b, err := exec.Command("gh", "auth", "token").Output()
+	if err != nil {
+		return "", fmt.Errorf("no GITHUB_TOKEN set and `gh auth token` failed: %w", err)
+	}
+	return strings.TrimSpace(string(b)), nil
+}
+
+// logRepoChanges prints repos added or dropped since the previous output.
+func logRepoChanges(outPath string, cur []string) {
+	raw, err := os.ReadFile(outPath)
+	if err != nil {
+		return
+	}
+	var prev output
+	if json.Unmarshal(raw, &prev) != nil {
+		return
+	}
+	var names []string
+	for _, r := range prev.Repos {
+		names = append(names, r.Owner+"/"+r.Name)
+	}
+	added, dropped := diffRepos(names, cur)
+	for _, a := range added {
+		fmt.Fprintln(os.Stderr, "repo added:", a)
+	}
+	for _, d := range dropped {
+		fmt.Fprintln(os.Stderr, "repo dropped:", d)
+	}
+}

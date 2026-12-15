@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exporter health</title>
+<style>
+  /* Palette from prometheus/docs (src/theme.ts + Mantine defaults). */
+  :root {
+    color-scheme: light dark;
+    --prom-0: #ffede6; --prom-1: #ffdad2; --prom-2: #f6b5a4; --prom-3: #f08e74; --prom-4: #ea6b4b;
+    --prom-5: #e75630; --prom-6: #e64a22; --prom-7: #cc3b16; --prom-8: #b73311; --prom-9: #a02709;
+    --bg:       light-dark(#f8f9fa, #141414);
+    --surface:  light-dark(#ffffff, #242424);
+    --surface-2:light-dark(#f1f3f5, #2e2e2e);
+    --line:     light-dark(#dee2e6, #424242);
+    --text:     light-dark(#343a40, #dcdcdc);
+    --muted:    light-dark(#868e96, #9a9a9a);
+    --link:     light-dark(#1c7ed6, #74c0fc);
+    --accent:   var(--prom-6);
+    --accent-soft: light-dark(var(--prom-0), #3a2620);
+    --heat-ok:   light-dark(#2f9e44, #69db7c);
+    --heat-warn: light-dark(#e67700, #ffa94d);
+    --heat-hot:  light-dark(#d9480f, #ff8c5a);
+    --heat-bad:  light-dark(#c92a2a, #ff8787);
+  }
+  * { box-sizing: border-box; }
+  body { font: 14px/1.45 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; background: var(--bg); color: var(--text); }
+  header.top { background: linear-gradient(135deg, var(--prom-7), var(--prom-5) 55%, var(--prom-4)); color: #fff; padding: 1.6rem 1.5rem 3.4rem; }
+  header.top .inner, main { max-width: 1280px; margin: 0 auto; }
+  h1 { font-size: clamp(1.6rem, 3vw, 2.1rem); font-weight: 700; letter-spacing: -.5px; margin: 0; }
+  .tagline { margin: .2rem 0 0; opacity: .9; }
+  main { padding: 0 1.5rem 2rem; margin-top: -2.2rem; }
+  .stats { display: flex; flex-wrap: wrap; gap: .75rem; margin-bottom: 1rem; }
+  .stat { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 8px;
+          padding: .6rem 1rem; min-width: 8.5rem; box-shadow: 0 1px 3px rgb(0 0 0 / .08); }
+  .stat b { display: block; font-size: 1.5rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .stat span { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+  .stat.bad { border-top-color: var(--heat-bad); } .stat.bad b { color: var(--heat-bad); }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 1px 3px rgb(0 0 0 / .08); overflow: hidden; }
+  .filters { display: flex; gap: 1.25rem; align-items: center; padding: .7rem 1rem; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  .filters select { font: inherit; color: inherit; background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: .25rem .5rem; }
+  .filters input { accent-color: var(--accent); }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  th, td { padding: .55rem .8rem; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; vertical-align: top; }
+  th:first-child, td:first-child { text-align: left; }
+  th { cursor: pointer; user-select: none; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em;
+       color: var(--muted); background: var(--surface-2); position: sticky; top: 0; }
+  th:hover { color: var(--accent); }
+  th[aria-sort] { color: var(--accent); }
+  th[aria-sort="ascending"]::after { content: " \25B2"; font-size: 10px; }
+  th[aria-sort="descending"]::after { content: " \25BC"; font-size: 10px; }
+  tbody tr:last-child td { border-bottom: 0; }
+  tbody tr:hover { background: var(--accent-soft); }
+  td:first-child a { font-weight: 600; font-size: 15px; }
+  .unknown { color: var(--muted); }
+  .sub { color: var(--muted); font-size: 12px; font-weight: 400; }
+  .mine { background: var(--accent-soft); color: var(--prom-7); border-radius: 999px; padding: 0 .45rem; font-size: 11px; font-weight: 600; margin-left: .35rem; }
+  .heat-ok { color: var(--heat-ok); } .heat-warn { color: var(--heat-warn); } .heat-hot { color: var(--heat-hot); } .heat-bad { color: var(--heat-bad); font-weight: 600; }
+  tr.err td { color: var(--heat-bad); }
+  a { color: var(--link); text-decoration: none; } a:hover { text-decoration: underline; }
+  #error { color: var(--heat-bad); padding: 1rem; }
+  footer { max-width: 1280px; margin: 0 auto; padding: 0 1.5rem 2rem; color: var(--muted); font-size: 12px; }
+</style>
+</head>
+<body>
+<header class="top"><div class="inner">
+  <h1>Exporter health</h1>
+  <p class="tagline">Open PRs, issues and releases across Prometheus exporters</p>
+</div></header>
+<main>
+  <div class="stats" id="stats"></div>
+  <div id="error"></div>
+  <div class="card">
+    <div class="filters">
+      <label>Organization <select id="org"><option value="">All</option></select></label>
+      <label><input type="checkbox" id="mine"> My repos</label>
+    </div>
+    <div class="scroll">
+      <table id="t"><thead><tr></tr></thead><tbody></tbody></table>
+    </div>
+  </div>
+</main>
+<footer id="meta">Loading…</footer>
+<script>
+// Each column: label, sort value (null = unknown, sorts last), cell renderer.
+const cols = [
+  {k: 'repo', label: 'Repo', val: r => r.owner + '/' + r.name,
+   cell: (td, r) => { const a = document.createElement('a'); a.href = `https://github.com/${r.owner}/${r.name}`; a.textContent = r.name; td.append(a);
+                      const s = document.createElement('div'); s.className = 'sub'; s.textContent = r.owner; td.append(s);
+                      if (r.mine) { const m = document.createElement('span'); m.className = 'mine'; m.textContent = 'mine'; a.after(m); } }},
+  {k: 'open', label: 'Open PRs', val: r => r.prs ? r.prs.count + r.draft_prs.count + r.bot_prs.count : null, link: r => `/${r.owner}/${r.name}/pulls?q=is:pr+is:open`},
+  {k: 'prs', label: 'Ready PRs', val: r => r.prs?.count, link: r => `/${r.owner}/${r.name}/pulls?q=is:pr+is:open+draft:false+-author:app/dependabot+-author:app/renovate`},
+  {k: 'prold', label: 'Oldest PR', val: r => r.prs?.oldest_age_days, fmt: ageFmt, heat},
+  {k: 'prmed', label: 'Median PR', val: r => r.prs?.median_age_days, fmt: ageFmt},
+  {k: 'drafts', label: 'Drafts', val: r => r.draft_prs?.count, link: r => `/${r.owner}/${r.name}/pulls?q=is:pr+is:open+draft:true+-author:app/dependabot+-author:app/renovate`},
+  {k: 'bots', label: 'Bot PRs', val: r => r.bot_prs?.count,
+   cell: (td, r) => { // one link per bot: GitHub search keeps only the last author: qualifier
+                      const bots = Object.entries(r.bot_authors || {}).sort((x, y) => y[1] - x[1]);
+                      if (!r.bot_prs) { td.className = 'unknown'; td.textContent = 'unknown'; return; }
+                      if (!bots.length) { td.textContent = '0'; return; }
+                      bots.forEach(([login, n], i) => {
+                        if (i) td.append(document.createElement('br'));
+                        const a = document.createElement('a'); a.href = `https://github.com/${r.owner}/${r.name}/pulls?q=is:pr+is:open+author:app/${encodeURIComponent(login)}`;
+                        a.textContent = `${n} ${login}`; td.append(a);
+                      }); }},
+  {k: 'issues', label: 'Open issues', val: r => r.issues?.count, link: r => `/${r.owner}/${r.name}/issues`},
+  {k: 'isold', label: 'Oldest issue', val: r => r.issues?.oldest_age_days, fmt: ageFmt, heat},
+  {k: 'rel', label: 'Last release', val: r => r.last_release?.age_days,
+   cell: (td, r) => { if (!r.last_release) { td.className = 'unknown'; td.textContent = r.error ? 'unknown' : 'none'; return; }
+                      const a = document.createElement('a'); a.href = `https://github.com/${r.owner}/${r.name}/releases/tag/${r.last_release.tag}`; a.textContent = r.last_release.tag; td.append(a);
+                      const s = document.createElement('div'); s.className = 'sub'; s.textContent = r.last_release.published_at.slice(0, 10); td.append(s); }},
+  {k: 'relage', label: 'Release age', val: r => r.last_release?.age_days,
+   cell: (td, r) => { if (!r.last_release) { td.className = 'unknown'; td.textContent = r.error ? 'unknown' : 'none'; return; }
+                      td.textContent = ageFmt(r.last_release.age_days); td.className = heat(r.last_release.age_days);
+                      const s = document.createElement('div'); s.className = 'sub'; s.textContent = Math.floor(r.last_release.age_days) + 'd'; td.append(s); }},
+];
+// Visual age scale only; these are not the maintainer-attention flags.
+function heat(d) { return d == null ? '' : d < 30 ? 'heat-ok' : d <= 90 ? 'heat-warn' : d <= 365 ? 'heat-hot' : 'heat-bad'; }
+function ageFmt(d) {
+  if (d == null) return '';
+  if (d < 60) return Math.round(d) + 'd';
+  if (d < 730) return Math.round(d / 30.4) + 'mo';
+  return (d / 365).toFixed(1) + 'y';
+}
+
+let data = null, sortKey = 'prold', sortDir = -1;
+const $ = s => document.querySelector(s);
+
+function render() {
+  const org = $('#org').value, mine = $('#mine').checked;
+  const col = cols.find(c => c.k === sortKey);
+  const rows = data.repos.filter(r => (!org || r.owner === org) && (!mine || r.mine));
+  rows.sort((a, b) => {
+    const x = col.val(a), y = col.val(b);
+    if (x == null && y == null) return 0;
+    if (x == null) return 1;           // unknown always last
+    if (y == null) return -1;
+    return (x < y ? -1 : x > y ? 1 : 0) * sortDir;
+  });
+  const tb = $('#t tbody'); tb.replaceChildren();
+  for (const r of rows) {
+    const tr = document.createElement('tr');
+    if (r.error) { tr.className = 'err'; tr.title = r.error; }
+    for (const c of cols) {
+      const td = document.createElement('td');
+      if (c.cell) c.cell(td, r);
+      else {
+        const v = c.val(r);
+        if (v == null) { td.className = 'unknown'; td.textContent = 'unknown'; }
+        else if (c.link) { const a = document.createElement('a'); a.href = 'https://github.com' + c.link(r); a.textContent = v; td.append(a); }
+        else { td.textContent = c.fmt ? c.fmt(v) : v; if (c.heat) td.className = c.heat(v); }
+      }
+      tr.append(td);
+    }
+    tb.append(tr);
+  }
+  document.querySelectorAll('th').forEach(th => th.removeAttribute('aria-sort'));
+  const th = $(`th[data-k="${sortKey}"]`);
+  th.setAttribute('aria-sort', sortDir > 0 ? 'ascending' : 'descending');
+}
+
+function init() {
+  const hr = $('#t thead tr');
+  for (const c of cols) {
+    const th = document.createElement('th'); th.textContent = c.label; th.dataset.k = c.k;
+    th.onclick = () => { sortDir = sortKey === c.k ? -sortDir : (c.k === 'repo' ? 1 : -1); sortKey = c.k; render(); };
+    hr.append(th);
+  }
+  const orgs = [...new Set(data.repos.map(r => r.owner))].sort();
+  for (const o of orgs) { const op = document.createElement('option'); op.value = op.textContent = o; $('#org').append(op); }
+  $('#org').onchange = $('#mine').onchange = render;
+  const when = new Date(data.collected_at);
+  const stat = (n, label, cls = '') => { const d = document.createElement('div'); d.className = 'stat ' + cls;
+    const b = document.createElement('b'); b.textContent = n; const sp = document.createElement('span'); sp.textContent = label; d.append(b, sp); return d; };
+  $('#stats').replaceChildren(
+    stat(data.repos.length, 'Repos'),
+    stat(`${ageFmtHours((Date.now() - when) / 36e5)} ago`, 'Collected'),
+    stat(data.failed, 'Failed to update', data.failed ? 'bad' : ''));
+  $('#meta').textContent = `Collected ${when.toLocaleString()}`;
+  render();
+}
+function ageFmtHours(h) { return h < 48 ? Math.round(h) + 'h' : Math.round(h / 24) + 'd'; }
+
+fetch('data/latest.json', {cache: 'no-cache'})
+  .then(r => { if (!r.ok) throw new Error(r.status + ' ' + r.statusText); return r.json(); })
+  .then(d => { data = d; init(); })
+  .catch(e => { $('#meta').textContent = ''; $('#error').textContent = 'Could not load data/latest.json: ' + e.message; });
+</script>
+</body>
+</html>
