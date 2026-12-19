@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T12:56:06.208159613Z",
+  "generated_at": "2026-12-19T12:24:46.113130187Z",
   "repos": [
     {
       "owner": "prometheus-community",
@@ -106,7 +106,7 @@
       "fork": false,
       "language": "Mustache",
       "description": "Prometheus community Helm charts",
-      "pushed_at": "2026-12-18T12:19:02Z",
+      "pushed_at": "2026-12-19T02:42:05Z",
       "included": false,
       "reason": "name does not end in _exporter or -exporter"
     },
@@ -312,7 +312,7 @@
       "fork": false,
       "language": "Shell",
       "description": "[EXPERIMENTAL] Prometheus in Rust.",
-      "pushed_at": "2026-12-18T10:23:02Z",
+      "pushed_at": "2026-12-19T12:10:35Z",
       "included": false,
       "reason": "name does not end in _exporter or -exporter"
     },
@@ -334,7 +334,7 @@
       "fork": false,
       "language": "Rust",
       "description": "A Rust implementation of PromQL",
-      "pushed_at": "2026-12-18T10:24:49Z",
+      "pushed_at": "2026-12-19T12:18:42Z",
       "included": false,
       "reason": "name does not end in _exporter or -exporter"
     },
@@ -345,7 +345,7 @@
       "fork": false,
       "language": "Go",
       "description": "Making SLOs with Prometheus manageable, accessible, and easy to use for everyone!",
-      "pushed_at": "2026-12-17T07:47:26Z",
+      "pushed_at": "2026-12-18T16:46:01Z",
       "included": false,
       "reason": "name does not end in _exporter or -exporter"
     },
@@ -454,7 +454,7 @@
       "fork": false,
       "language": "Go",
       "description": "A Prometheus exporter that exposes Windows system and application metrics.",
-      "pushed_at": "2026-12-18T09:49:25Z",
+      "pushed_at": "2026-12-19T07:04:28Z",
       "included": true,
       "reason": "name ends in exporter"
     },
@@ -561,7 +561,7 @@
       "fork": false,
       "language": "Java",
       "description": "Prometheus instrumentation library for JVM applications",
-      "pushed_at": "2026-12-18T11:41:25Z",
+      "pushed_at": "2026-12-19T07:52:18Z",
       "included": false,
       "reason": "name does not end in _exporter or -exporter"
     },
@@ -715,7 +715,7 @@
       "fork": false,
       "language": "Go",
       "description": "Utility package to build exporters",
-      "pushed_at": "2026-12-17T11:11:47Z",
+      "pushed_at": "2026-12-18T17:06:59Z",
       "included": false,
       "reason": "name does not end in _exporter or -exporter"
     },
@@ -736,7 +736,7 @@
       "archived": false,
       "fork": false,
       "language": "Go",
-      "pushed_at": "2026-12-17T18:05:02Z",
+      "pushed_at": "2026-12-18T13:18:37Z",
       "included": false,
       "reason": "name does not end in _exporter or -exporter"
     },
@@ -790,7 +790,7 @@
       "fork": false,
       "language": "Java",
       "description": "A process for collecting metrics using JMX MBeans for Prometheus consumption",
-      "pushed_at": "2026-12-17T22:54:32Z",
+      "pushed_at": "2026-12-18T23:16:14Z",
       "included": true,
       "reason": "name ends in exporter"
     },
@@ -823,7 +823,7 @@
       "fork": false,
       "language": "Go",
       "description": "Exports metrics from memcached servers for consumption by Prometheus.",
-      "pushed_at": "2026-12-18T09:55:38Z",
+      "pushed_at": "2026-12-18T16:13:31Z",
       "included": true,
       "reason": "name ends in exporter"
     },
@@ -952,7 +952,7 @@
       "fork": false,
       "language": "Go",
       "description": "The Prometheus monitoring system and time series database.",
-      "pushed_at": "2026-12-18T09:56:37Z",
+      "pushed_at": "2026-12-19T10:46:17Z",
       "included": false,
       "reason": "name does not end in _exporter or -exporter"
     },
@@ -1040,7 +1040,7 @@
       "fork": false,
       "language": "Rust",
       "description": "[EXPERIMENTAL] Prometheus and OpenMetrics scraping, service discovery, relabeling, and exposition format decoding in Rust.",
-      "pushed_at": "2026-12-18T10:49:22Z",
+      "pushed_at": "2026-12-19T10:05:47Z",
       "included": false,
       "reason": "name does not end in _exporter or -exporter"
     },

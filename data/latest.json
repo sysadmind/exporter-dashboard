@@ -1,5 +1,5 @@
 {
-  "collected_at": "2026-12-18T12:56:06.208159613Z",
+  "collected_at": "2026-12-19T12:24:46.113130187Z",
   "failed": 0,
   "repos": [
     {
@@ -9,8 +9,8 @@
       "default_branch": "master",
       "prs": {
         "count": 10,
-        "median_age_days": 366.4,
-        "oldest_age_days": 2068,
+        "median_age_days": 367.4,
+        "oldest_age_days": 2069,
         "buckets": {
           "30_90": 3,
           "91_365": 1,
@@ -20,8 +20,8 @@
       },
       "draft_prs": {
         "count": 1,
-        "median_age_days": 1035.8,
-        "oldest_age_days": 1035.8,
+        "median_age_days": 1036.8,
+        "oldest_age_days": 1036.8,
         "buckets": {
           "30_90": 0,
           "91_365": 0,
@@ -42,8 +42,8 @@
       },
       "issues": {
         "count": 9,
-        "median_age_days": 1394.2,
-        "oldest_age_days": 3747.8,
+        "median_age_days": 1395.1,
+        "oldest_age_days": 3748.8,
         "buckets": {
           "30_90": 0,
           "91_365": 0,
@@ -54,7 +54,7 @@
       "last_release": {
         "tag": "v0.8.0",
         "published_at": "2024-11-06T15:02:24Z",
-        "age_days": 771.9
+        "age_days": 772.8
       }
     },
     {
@@ -64,13 +64,13 @@
       "default_branch": "main",
       "prs": {
         "count": 1,
-        "median_age_days": 29.9,
-        "oldest_age_days": 29.9,
+        "median_age_days": 30.9,
+        "oldest_age_days": 30.9,
         "buckets": {
-          "30_90": 0,
+          "30_90": 1,
           "91_365": 0,
           "over_365": 0,
-          "under_30": 1
+          "under_30": 0
         }
       },
       "draft_prs": {
@@ -86,8 +86,8 @@
       },
       "bot_prs": {
         "count": 1,
-        "median_age_days": 381.9,
-        "oldest_age_days": 381.9,
+        "median_age_days": 382.8,
+        "oldest_age_days": 382.8,
         "buckets": {
           "30_90": 0,
           "91_365": 0,
@@ -100,8 +100,8 @@
       },
       "issues": {
         "count": 3,
-        "median_age_days": 1589.9,
-        "oldest_age_days": 1911.1,
+        "median_age_days": 1590.9,
+        "oldest_age_days": 1912.1,
         "buckets": {
           "30_90": 1,
           "91_365": 0,
@@ -112,7 +112,7 @@
       "last_release": {
         "tag": "v0.7.1",
         "published_at": "2026-12-16T05:20:24Z",
-        "age_days": 2.3
+        "age_days": 3.2
       }
     },
     {
@@ -122,8 +122,8 @@
       "default_branch": "master",
       "prs": {
         "count": 51,
-        "median_age_days": 392,
-        "oldest_age_days": 2534.9,
+        "median_age_days": 393,
+        "oldest_age_days": 2535.9,
         "buckets": {
           "30_90": 6,
           "91_365": 9,
@@ -144,8 +144,8 @@
       },
       "bot_prs": {
         "count": 2,
-        "median_age_days": 8.8,
-        "oldest_age_days": 16.9,
+        "median_age_days": 9.8,
+        "oldest_age_days": 17.9,
         "buckets": {
           "30_90": 0,
           "91_365": 0,
@@ -158,8 +158,8 @@
       },
       "issues": {
         "count": 176,
-        "median_age_days": 1782.1,
-        "oldest_age_days": 3081.1,
+        "median_age_days": 1783,
+        "oldest_age_days": 3082.1,
         "buckets": {
           "30_90": 1,
           "91_365": 7,
@@ -170,7 +170,7 @@
       "last_release": {
         "tag": "v1.11.0",
         "published_at": "2026-07-13T01:55:56Z",
-        "age_days": 158.4
+        "age_days": 159.4
       }
     },
     {
@@ -180,8 +180,8 @@
       "default_branch": "main",
       "prs": {
         "count": 13,
-        "median_age_days": 103,
-        "oldest_age_days": 1603.1,
+        "median_age_days": 104,
+        "oldest_age_days": 1604.1,
         "buckets": {
           "30_90": 3,
           "91_365": 4,
@@ -202,8 +202,8 @@
       },
       "bot_prs": {
         "count": 1,
-        "median_age_days": 16.8,
-        "oldest_age_days": 16.8,
+        "median_age_days": 17.8,
+        "oldest_age_days": 17.8,
         "buckets": {
           "30_90": 0,
           "91_365": 0,
@@ -216,8 +216,8 @@
       },
       "issues": {
         "count": 45,
-        "median_age_days": 1254.2,
-        "oldest_age_days": 2257.2,
+        "median_age_days": 1255.1,
+        "oldest_age_days": 2258.1,
         "buckets": {
           "30_90": 0,
           "91_365": 3,
@@ -228,7 +228,7 @@
       "last_release": {
         "tag": "v1.25.0",
         "published_at": "2026-03-15T17:41:20Z",
-        "age_days": 277.8
+        "age_days": 278.7
       }
     },
     {
@@ -238,8 +238,8 @@
       "default_branch": "master",
       "prs": {
         "count": 9,
-        "median_age_days": 106.1,
-        "oldest_age_days": 741.7,
+        "median_age_days": 107.1,
+        "oldest_age_days": 742.7,
         "buckets": {
           "30_90": 3,
           "91_365": 4,
@@ -249,8 +249,8 @@
       },
       "draft_prs": {
         "count": 1,
-        "median_age_days": 739.1,
-        "oldest_age_days": 739.1,
+        "median_age_days": 740,
+        "oldest_age_days": 740,
         "buckets": {
           "30_90": 0,
           "91_365": 0,
@@ -271,8 +271,8 @@
       },
       "issues": {
         "count": 40,
-        "median_age_days": 653.1,
-        "oldest_age_days": 3102.9,
+        "median_age_days": 654.1,
+        "oldest_age_days": 3103.8,
         "buckets": {
           "30_90": 0,
           "91_365": 4,
@@ -283,7 +283,7 @@
       "last_release": {
         "tag": "v1.11.1",
         "published_at": "2026-12-16T08:39:09Z",
-        "age_days": 2.1
+        "age_days": 3.1
       }
     },
     {
@@ -293,8 +293,8 @@
       "default_branch": "master",
       "prs": {
         "count": 24,
-        "median_age_days": 358.3,
-        "oldest_age_days": 1855.9,
+        "median_age_days": 359.3,
+        "oldest_age_days": 1856.8,
         "buckets": {
           "30_90": 2,
           "91_365": 8,
@@ -315,8 +315,8 @@
       },
       "bot_prs": {
         "count": 3,
-        "median_age_days": 17.3,
-        "oldest_age_days": 17.3,
+        "median_age_days": 18.3,
+        "oldest_age_days": 18.3,
         "buckets": {
           "30_90": 0,
           "91_365": 0,
@@ -329,8 +329,8 @@
       },
       "issues": {
         "count": 104,
-        "median_age_days": 1275.2,
-        "oldest_age_days": 3405.3,
+        "median_age_days": 1276.1,
+        "oldest_age_days": 3406.3,
         "buckets": {
           "30_90": 0,
           "91_365": 3,
@@ -341,7 +341,7 @@
       "last_release": {
         "tag": "v0.8.0",
         "published_at": "2026-08-13T11:58:42Z",
-        "age_days": 127
+        "age_days": 128
       }
     },
     {
@@ -351,8 +351,8 @@
       "default_branch": "master",
       "prs": {
         "count": 8,
-        "median_age_days": 379,
-        "oldest_age_days": 790.5,
+        "median_age_days": 379.9,
+        "oldest_age_days": 791.5,
         "buckets": {
           "30_90": 2,
           "91_365": 0,
@@ -362,8 +362,8 @@
       },
       "draft_prs": {
         "count": 1,
-        "median_age_days": 644.6,
-        "oldest_age_days": 644.6,
+        "median_age_days": 645.6,
+        "oldest_age_days": 645.6,
         "buckets": {
           "30_90": 0,
           "91_365": 0,
@@ -373,8 +373,8 @@
       },
       "bot_prs": {
         "count": 2,
-        "median_age_days": 39.2,
-        "oldest_age_days": 77.8,
+        "median_age_days": 40.2,
+        "oldest_age_days": 78.8,
         "buckets": {
           "30_90": 1,
           "91_365": 0,
@@ -387,8 +387,8 @@
       },
       "issues": {
         "count": 11,
-        "median_age_days": 738.1,
-        "oldest_age_days": 2155.7,
+        "median_age_days": 739.1,
+        "oldest_age_days": 2156.7,
         "buckets": {
           "30_90": 0,
           "91_365": 1,
@@ -399,7 +399,7 @@
       "last_release": {
         "tag": "v0.12.1",
         "published_at": "2026-06-26T12:35:13Z",
-        "age_days": 175
+        "age_days": 175.9
       }
     },
     {
@@ -409,8 +409,8 @@
       "default_branch": "master",
       "prs": {
         "count": 32,
-        "median_age_days": 34.3,
-        "oldest_age_days": 775.6,
+        "median_age_days": 35.3,
+        "oldest_age_days": 776.6,
         "buckets": {
           "30_90": 10,
           "91_365": 3,
@@ -420,8 +420,8 @@
       },
       "draft_prs": {
         "count": 3,
-        "median_age_days": 30.8,
-        "oldest_age_days": 124.7,
+        "median_age_days": 31.8,
+        "oldest_age_days": 125.7,
         "buckets": {
           "30_90": 1,
           "91_365": 1,
@@ -431,8 +431,8 @@
       },
       "bot_prs": {
         "count": 1,
-        "median_age_days": 16.8,
-        "oldest_age_days": 16.8,
+        "median_age_days": 17.8,
+        "oldest_age_days": 17.8,
         "buckets": {
           "30_90": 0,
           "91_365": 0,
@@ -445,19 +445,19 @@
       },
       "issues": {
         "count": 181,
-        "median_age_days": 1128,
-        "oldest_age_days": 2604.6,
+        "median_age_days": 1129,
+        "oldest_age_days": 2605.5,
         "buckets": {
-          "30_90": 6,
+          "30_90": 7,
           "91_365": 13,
           "over_365": 153,
-          "under_30": 9
+          "under_30": 8
         }
       },
       "last_release": {
         "tag": "v0.21.1",
         "published_at": "2026-11-18T17:57:56Z",
-        "age_days": 29.7
+        "age_days": 30.7
       }
     },
     {
@@ -467,8 +467,8 @@
       "default_branch": "master",
       "prs": {
         "count": 28,
-        "median_age_days": 68.6,
-        "oldest_age_days": 1122.5,
+        "median_age_days": 69.6,
+        "oldest_age_days": 1123.5,
         "buckets": {
           "30_90": 12,
           "91_365": 5,
@@ -489,8 +489,8 @@
       },
       "bot_prs": {
         "count": 2,
-        "median_age_days": 9.3,
-        "oldest_age_days": 16.9,
+        "median_age_days": 10.3,
+        "oldest_age_days": 17.9,
         "buckets": {
           "30_90": 0,
           "91_365": 0,
@@ -503,8 +503,8 @@
       },
       "issues": {
         "count": 62,
-        "median_age_days": 762.8,
-        "oldest_age_days": 2383.9,
+        "median_age_days": 763.8,
+        "oldest_age_days": 2384.9,
         "buckets": {
           "30_90": 5,
           "91_365": 9,
@@ -515,7 +515,7 @@
       "last_release": {
         "tag": "v0.15.0",
         "published_at": "2026-10-07T07:53:26Z",
-        "age_days": 72.2
+        "age_days": 73.1
       }
     },
     {
@@ -525,8 +525,8 @@
       "default_branch": "master",
       "prs": {
         "count": 13,
-        "median_age_days": 192.6,
-        "oldest_age_days": 2472.9,
+        "median_age_days": 193.6,
+        "oldest_age_days": 2473.9,
         "buckets": {
           "30_90": 2,
           "91_365": 2,
@@ -536,8 +536,8 @@
       },
       "draft_prs": {
         "count": 2,
-        "median_age_days": 1034.2,
-        "oldest_age_days": 1412.9,
+        "median_age_days": 1035.2,
+        "oldest_age_days": 1413.9,
         "buckets": {
           "30_90": 0,
           "91_365": 0,
@@ -547,8 +547,8 @@
       },
       "bot_prs": {
         "count": 2,
-        "median_age_days": 1.1,
-        "oldest_age_days": 1.1,
+        "median_age_days": 2.1,
+        "oldest_age_days": 2.1,
         "buckets": {
           "30_90": 0,
           "91_365": 0,
@@ -561,8 +561,8 @@
       },
       "issues": {
         "count": 76,
-        "median_age_days": 1522.5,
-        "oldest_age_days": 3484.8,
+        "median_age_days": 1523.5,
+        "oldest_age_days": 3485.7,
         "buckets": {
           "30_90": 1,
           "91_365": 2,
@@ -573,7 +573,7 @@
       "last_release": {
         "tag": "v0.20.0",
         "published_at": "2026-12-02T12:49:06Z",
-        "age_days": 16
+        "age_days": 16.9
       }
     },
     {
@@ -583,8 +583,8 @@
       "default_branch": "main",
       "prs": {
         "count": 21,
-        "median_age_days": 127.8,
-        "oldest_age_days": 1429.8,
+        "median_age_days": 128.8,
+        "oldest_age_days": 1430.8,
         "buckets": {
           "30_90": 6,
           "91_365": 7,
@@ -594,8 +594,8 @@
       },
       "draft_prs": {
         "count": 1,
-        "median_age_days": 382.6,
-        "oldest_age_days": 382.6,
+        "median_age_days": 383.5,
+        "oldest_age_days": 383.5,
         "buckets": {
           "30_90": 0,
           "91_365": 0,
@@ -605,8 +605,8 @@
       },
       "bot_prs": {
         "count": 3,
-        "median_age_days": 16.9,
-        "oldest_age_days": 50.8,
+        "median_age_days": 17.8,
+        "oldest_age_days": 51.8,
         "buckets": {
           "30_90": 1,
           "91_365": 0,
@@ -619,19 +619,19 @@
       },
       "issues": {
         "count": 29,
-        "median_age_days": 1130.6,
-        "oldest_age_days": 2826.8,
+        "median_age_days": 1131.6,
+        "oldest_age_days": 2827.7,
         "buckets": {
-          "30_90": 0,
+          "30_90": 1,
           "91_365": 3,
           "over_365": 24,
-          "under_30": 2
+          "under_30": 1
         }
       },
       "last_release": {
         "tag": "v0.7.0",
         "published_at": "2025-03-14T09:49:09Z",
-        "age_days": 644.1
+        "age_days": 645.1
       }
     },
     {
@@ -641,8 +641,8 @@
       "default_branch": "main",
       "prs": {
         "count": 2,
-        "median_age_days": 11.5,
-        "oldest_age_days": 22.1,
+        "median_age_days": 12.4,
+        "oldest_age_days": 23,
         "buckets": {
           "30_90": 0,
           "91_365": 0,
@@ -652,8 +652,8 @@
       },
       "draft_prs": {
         "count": 1,
-        "median_age_days": 2.6,
-        "oldest_age_days": 2.6,
+        "median_age_days": 3.6,
+        "oldest_age_days": 3.6,
         "buckets": {
           "30_90": 0,
           "91_365": 0,
@@ -674,8 +674,8 @@
       },
       "issues": {
         "count": 2,
-        "median_age_days": 330.9,
-        "oldest_age_days": 644.2,
+        "median_age_days": 331.9,
+        "oldest_age_days": 645.2,
         "buckets": {
           "30_90": 0,
           "91_365": 0,
@@ -686,7 +686,7 @@
       "last_release": {
         "tag": "v0.32.2",
         "published_at": "2026-12-01T15:39:46Z",
-        "age_days": 16.8
+        "age_days": 17.8
       }
     },
     {
@@ -696,8 +696,8 @@
       "default_branch": "master",
       "prs": {
         "count": 41,
-        "median_age_days": 147.1,
-        "oldest_age_days": 1285.7,
+        "median_age_days": 148.1,
+        "oldest_age_days": 1286.6,
         "buckets": {
           "30_90": 12,
           "91_365": 15,
@@ -707,8 +707,8 @@
       },
       "draft_prs": {
         "count": 6,
-        "median_age_days": 428.9,
-        "oldest_age_days": 816.6,
+        "median_age_days": 429.9,
+        "oldest_age_days": 817.6,
         "buckets": {
           "30_90": 1,
           "91_365": 1,
@@ -718,8 +718,8 @@
       },
       "bot_prs": {
         "count": 2,
-        "median_age_days": 40.1,
-        "oldest_age_days": 79.2,
+        "median_age_days": 41.1,
+        "oldest_age_days": 80.2,
         "buckets": {
           "30_90": 1,
           "91_365": 0,
@@ -732,19 +732,19 @@
       },
       "issues": {
         "count": 257,
-        "median_age_days": 1264.2,
-        "oldest_age_days": 2816.7,
+        "median_age_days": 1265.2,
+        "oldest_age_days": 2817.6,
         "buckets": {
           "30_90": 7,
-          "91_365": 14,
-          "over_365": 236,
+          "91_365": 13,
+          "over_365": 237,
           "under_30": 0
         }
       },
       "last_release": {
         "tag": "v0.69.0",
         "published_at": "2026-12-07T14:32:34Z",
-        "age_days": 10.9
+        "age_days": 11.9
       }
     },
     {
@@ -753,20 +753,20 @@
       "mine": false,
       "default_branch": "master",
       "prs": {
-        "count": 70,
-        "median_age_days": 112.2,
-        "oldest_age_days": 1639.3,
+        "count": 71,
+        "median_age_days": 113.2,
+        "oldest_age_days": 1640.3,
         "buckets": {
           "30_90": 19,
           "91_365": 23,
           "over_365": 16,
-          "under_30": 12
+          "under_30": 13
         }
       },
       "draft_prs": {
         "count": 3,
-        "median_age_days": 21.9,
-        "oldest_age_days": 553,
+        "median_age_days": 22.8,
+        "oldest_age_days": 554,
         "buckets": {
           "30_90": 0,
           "91_365": 0,
@@ -776,8 +776,8 @@
       },
       "bot_prs": {
         "count": 5,
-        "median_age_days": 0.6,
-        "oldest_age_days": 10.9,
+        "median_age_days": 1.6,
+        "oldest_age_days": 11.9,
         "buckets": {
           "30_90": 0,
           "91_365": 0,
@@ -790,20 +790,20 @@
         "perfloop": 2
       },
       "issues": {
-        "count": 56,
-        "median_age_days": 1004.3,
-        "oldest_age_days": 3034.9,
+        "count": 57,
+        "median_age_days": 1000.8,
+        "oldest_age_days": 3035.9,
         "buckets": {
           "30_90": 5,
           "91_365": 7,
           "over_365": 42,
-          "under_30": 2
+          "under_30": 3
         }
       },
       "last_release": {
         "tag": "v0.30.0",
         "published_at": "2026-12-05T20:44:12Z",
-        "age_days": 12.6
+        "age_days": 13.6
       }
     },
     {
@@ -813,8 +813,8 @@
       "default_branch": "master",
       "prs": {
         "count": 12,
-        "median_age_days": 142.8,
-        "oldest_age_days": 1099.6,
+        "median_age_days": 143.8,
+        "oldest_age_days": 1100.6,
         "buckets": {
           "30_90": 6,
           "91_365": 1,
@@ -835,8 +835,8 @@
       },
       "bot_prs": {
         "count": 15,
-        "median_age_days": 16.6,
-        "oldest_age_days": 63.6,
+        "median_age_days": 17.6,
+        "oldest_age_days": 64.6,
         "buckets": {
           "30_90": 5,
           "91_365": 0,
@@ -849,8 +849,8 @@
       },
       "issues": {
         "count": 47,
-        "median_age_days": 1205.8,
-        "oldest_age_days": 3122.2,
+        "median_age_days": 1206.8,
+        "oldest_age_days": 3123.1,
         "buckets": {
           "30_90": 1,
           "91_365": 0,
@@ -861,7 +861,7 @@
       "last_release": {
         "tag": "v0.18.0",
         "published_at": "2026-07-01T19:06:53Z",
-        "age_days": 169.7
+        "age_days": 170.7
       }
     },
     {
@@ -871,8 +871,8 @@
       "default_branch": "master",
       "prs": {
         "count": 5,
-        "median_age_days": 225,
-        "oldest_age_days": 2729.9,
+        "median_age_days": 225.9,
+        "oldest_age_days": 2730.8,
         "buckets": {
           "30_90": 1,
           "91_365": 2,
@@ -893,8 +893,8 @@
       },
       "bot_prs": {
         "count": 3,
-        "median_age_days": 108,
-        "oldest_age_days": 150.3,
+        "median_age_days": 109,
+        "oldest_age_days": 151.3,
         "buckets": {
           "30_90": 0,
           "91_365": 2,
@@ -907,8 +907,8 @@
       },
       "issues": {
         "count": 17,
-        "median_age_days": 2621,
-        "oldest_age_days": 4097.6,
+        "median_age_days": 2622,
+        "oldest_age_days": 4098.6,
         "buckets": {
           "30_90": 0,
           "91_365": 1,
@@ -919,7 +919,7 @@
       "last_release": {
         "tag": "v0.7.1",
         "published_at": "2026-03-05T22:49:20Z",
-        "age_days": 287.5
+        "age_days": 288.5
       }
     },
     {
@@ -929,8 +929,8 @@
       "default_branch": "master",
       "prs": {
         "count": 10,
-        "median_age_days": 69.6,
-        "oldest_age_days": 2229.2,
+        "median_age_days": 70.6,
+        "oldest_age_days": 2230.2,
         "buckets": {
           "30_90": 6,
           "91_365": 0,
@@ -951,8 +951,8 @@
       },
       "bot_prs": {
         "count": 2,
-        "median_age_days": 9.1,
-        "oldest_age_days": 17.2,
+        "median_age_days": 10.1,
+        "oldest_age_days": 18.1,
         "buckets": {
           "30_90": 0,
           "91_365": 0,
@@ -965,8 +965,8 @@
       },
       "issues": {
         "count": 30,
-        "median_age_days": 2238.1,
-        "oldest_age_days": 3586.5,
+        "median_age_days": 2239.1,
+        "oldest_age_days": 3587.5,
         "buckets": {
           "30_90": 0,
           "91_365": 0,
@@ -977,7 +977,7 @@
       "last_release": {
         "tag": "v0.13.0",
         "published_at": "2024-11-06T15:02:42Z",
-        "age_days": 771.9
+        "age_days": 772.8
       }
     },
     {
@@ -987,13 +987,13 @@
       "default_branch": "master",
       "prs": {
         "count": 12,
-        "median_age_days": 69.6,
-        "oldest_age_days": 155.4,
+        "median_age_days": 70.6,
+        "oldest_age_days": 156.4,
         "buckets": {
-          "30_90": 5,
+          "30_90": 6,
           "91_365": 3,
           "over_365": 0,
-          "under_30": 4
+          "under_30": 3
         }
       },
       "draft_prs": {
@@ -1009,8 +1009,8 @@
       },
       "bot_prs": {
         "count": 2,
-        "median_age_days": 39.3,
-        "oldest_age_days": 78,
+        "median_age_days": 40.3,
+        "oldest_age_days": 78.9,
         "buckets": {
           "30_90": 1,
           "91_365": 0,
@@ -1023,8 +1023,8 @@
       },
       "issues": {
         "count": 13,
-        "median_age_days": 2811,
-        "oldest_age_days": 3500.8,
+        "median_age_days": 2812,
+        "oldest_age_days": 3501.8,
         "buckets": {
           "30_90": 1,
           "91_365": 0,
@@ -1035,7 +1035,7 @@
       "last_release": {
         "tag": "v0.17.0",
         "published_at": "2026-07-10T16:39:15Z",
-        "age_days": 160.8
+        "age_days": 161.8
       }
     },
     {
@@ -1045,8 +1045,8 @@
       "default_branch": "main",
       "prs": {
         "count": 4,
-        "median_age_days": 52.2,
-        "oldest_age_days": 224,
+        "median_age_days": 53.2,
+        "oldest_age_days": 224.9,
         "buckets": {
           "30_90": 3,
           "91_365": 1,
@@ -1067,8 +1067,8 @@
       },
       "bot_prs": {
         "count": 2,
-        "median_age_days": 17.1,
-        "oldest_age_days": 17.1,
+        "median_age_days": 18.1,
+        "oldest_age_days": 18.1,
         "buckets": {
           "30_90": 0,
           "91_365": 0,
@@ -1081,8 +1081,8 @@
       },
       "issues": {
         "count": 3,
-        "median_age_days": 2155.9,
-        "oldest_age_days": 2165.6,
+        "median_age_days": 2156.9,
+        "oldest_age_days": 2166.6,
         "buckets": {
           "30_90": 0,
           "91_365": 0,
@@ -1093,7 +1093,7 @@
       "last_release": {
         "tag": "v0.12.1",
         "published_at": "2026-04-12T18:29:06Z",
-        "age_days": 249.7
+        "age_days": 250.7
       }
     },
     {
@@ -1103,8 +1103,8 @@
       "default_branch": "main",
       "prs": {
         "count": 1,
-        "median_age_days": 3.5,
-        "oldest_age_days": 3.5,
+        "median_age_days": 4.4,
+        "oldest_age_days": 4.4,
         "buckets": {
           "30_90": 0,
           "91_365": 0,
@@ -1136,8 +1136,8 @@
       },
       "issues": {
         "count": 10,
-        "median_age_days": 795.2,
-        "oldest_age_days": 1351.7,
+        "median_age_days": 796.2,
+        "oldest_age_days": 1352.7,
         "buckets": {
           "30_90": 0,
           "91_365": 1,
@@ -1148,7 +1148,7 @@
       "last_release": {
         "tag": "1.7.0",
         "published_at": "2026-10-06T02:39:26Z",
-        "age_days": 73.4
+        "age_days": 74.4
       }
     },
     {
@@ -1157,14 +1157,14 @@
       "mine": false,
       "default_branch": "master",
       "prs": {
-        "count": 4,
-        "median_age_days": 12.4,
-        "oldest_age_days": 48.4,
+        "count": 3,
+        "median_age_days": 22.9,
+        "oldest_age_days": 49.4,
         "buckets": {
           "30_90": 1,
           "91_365": 0,
           "over_365": 0,
-          "under_30": 3
+          "under_30": 2
         }
       },
       "draft_prs": {
@@ -1179,23 +1179,20 @@
         }
       },
       "bot_prs": {
-        "count": 1,
-        "median_age_days": 16.9,
-        "oldest_age_days": 16.9,
+        "count": 0,
+        "median_age_days": null,
+        "oldest_age_days": null,
         "buckets": {
           "30_90": 0,
           "91_365": 0,
           "over_365": 0,
-          "under_30": 1
+          "under_30": 0
         }
-      },
-      "bot_authors": {
-        "dependabot": 1
       },
       "issues": {
         "count": 6,
-        "median_age_days": 753.6,
-        "oldest_age_days": 2586.8,
+        "median_age_days": 754.6,
+        "oldest_age_days": 2587.8,
         "buckets": {
           "30_90": 0,
           "91_365": 0,
@@ -1206,7 +1203,7 @@
       "last_release": {
         "tag": "v0.18.0",
         "published_at": "2026-10-22T17:50:49Z",
-        "age_days": 56.7
+        "age_days": 57.7
       }
     },
     {
@@ -1216,19 +1213,19 @@
       "default_branch": "main",
       "prs": {
         "count": 21,
-        "median_age_days": 31.7,
-        "oldest_age_days": 699.5,
+        "median_age_days": 32.7,
+        "oldest_age_days": 700.5,
         "buckets": {
-          "30_90": 6,
+          "30_90": 7,
           "91_365": 3,
           "over_365": 2,
-          "under_30": 10
+          "under_30": 9
         }
       },
       "draft_prs": {
         "count": 1,
-        "median_age_days": 0,
-        "oldest_age_days": 0,
+        "median_age_days": 1,
+        "oldest_age_days": 1,
         "buckets": {
           "30_90": 0,
           "91_365": 0,
@@ -1248,20 +1245,20 @@
         }
       },
       "issues": {
-        "count": 104,
-        "median_age_days": 1561.6,
-        "oldest_age_days": 3954.8,
+        "count": 95,
+        "median_age_days": 1636.9,
+        "oldest_age_days": 3955.8,
         "buckets": {
           "30_90": 2,
           "91_365": 3,
-          "over_365": 98,
+          "over_365": 89,
           "under_30": 1
         }
       },
       "last_release": {
         "tag": "v0.21.0",
         "published_at": "2026-10-22T17:50:18Z",
-        "age_days": 56.7
+        "age_days": 57.7
       }
     },
     {
@@ -1271,8 +1268,8 @@
       "default_branch": "master",
       "prs": {
         "count": 130,
-        "median_age_days": 144.2,
-        "oldest_age_days": 1873.5,
+        "median_age_days": 145.1,
+        "oldest_age_days": 1874.5,
         "buckets": {
           "30_90": 20,
           "91_365": 48,
@@ -1282,8 +1279,8 @@
       },
       "draft_prs": {
         "count": 7,
-        "median_age_days": 738.5,
-        "oldest_age_days": 1081.7,
+        "median_age_days": 739.5,
+        "oldest_age_days": 1082.7,
         "buckets": {
           "30_90": 0,
           "91_365": 2,
@@ -1293,8 +1290,8 @@
       },
       "bot_prs": {
         "count": 7,
-        "median_age_days": 16.8,
-        "oldest_age_days": 16.8,
+        "median_age_days": 17.8,
+        "oldest_age_days": 17.8,
         "buckets": {
           "30_90": 0,
           "91_365": 0,
@@ -1307,19 +1304,19 @@
       },
       "issues": {
         "count": 227,
-        "median_age_days": 1399.8,
-        "oldest_age_days": 3983.6,
+        "median_age_days": 1400.8,
+        "oldest_age_days": 3984.5,
         "buckets": {
-          "30_90": 10,
+          "30_90": 11,
           "91_365": 24,
           "over_365": 187,
-          "under_30": 6
+          "under_30": 5
         }
       },
       "last_release": {
         "tag": "v1.13.1",
         "published_at": "2026-11-19T20:29:54Z",
-        "age_days": 28.6
+        "age_days": 29.6
       }
     },
     {
@@ -1329,8 +1326,8 @@
       "default_branch": "main",
       "prs": {
         "count": 29,
-        "median_age_days": 46,
-        "oldest_age_days": 1002.1,
+        "median_age_days": 47,
+        "oldest_age_days": 1003.1,
         "buckets": {
           "30_90": 7,
           "91_365": 6,
@@ -1362,8 +1359,8 @@
       },
       "issues": {
         "count": 91,
-        "median_age_days": 1542.2,
-        "oldest_age_days": 4006.2,
+        "median_age_days": 1543.2,
+        "oldest_age_days": 4007.2,
         "buckets": {
           "30_90": 3,
           "91_365": 4,
@@ -1374,7 +1371,7 @@
       "last_release": {
         "tag": "v0.31.0",
         "published_at": "2026-10-25T14:39:00Z",
-        "age_days": 53.9
+        "age_days": 54.9
       }
     },
     {
@@ -1384,8 +1381,8 @@
       "default_branch": "master",
       "prs": {
         "count": 12,
-        "median_age_days": 18.9,
-        "oldest_age_days": 120.3,
+        "median_age_days": 19.9,
+        "oldest_age_days": 121.2,
         "buckets": {
           "30_90": 3,
           "91_365": 2,
@@ -1406,8 +1403,8 @@
       },
       "bot_prs": {
         "count": 1,
-        "median_age_days": 17.1,
-        "oldest_age_days": 17.1,
+        "median_age_days": 18,
+        "oldest_age_days": 18,
         "buckets": {
           "30_90": 0,
           "91_365": 0,
@@ -1420,8 +1417,8 @@
       },
       "issues": {
         "count": 22,
-        "median_age_days": 1468.3,
-        "oldest_age_days": 2872.7,
+        "median_age_days": 1469.3,
+        "oldest_age_days": 2873.7,
         "buckets": {
           "30_90": 1,
           "91_365": 0,
@@ -1432,7 +1429,7 @@
       "last_release": {
         "tag": "v0.31.0",
         "published_at": "2026-09-02T13:29:16Z",
-        "age_days": 106.9
+        "age_days": 107.9
       }
     }
   ]
