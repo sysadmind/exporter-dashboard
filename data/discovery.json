@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T12:24:46.113130187Z",
+  "generated_at": "2026-12-20T03:01:50.593770188Z",
   "repos": [
     {
       "owner": "prometheus-community",
@@ -106,7 +106,7 @@
       "fork": false,
       "language": "Mustache",
       "description": "Prometheus community Helm charts",
-      "pushed_at": "2026-12-19T02:42:05Z",
+      "pushed_at": "2026-12-19T20:36:13Z",
       "included": false,
       "reason": "name does not end in _exporter or -exporter"
     },
@@ -334,7 +334,7 @@
       "fork": false,
       "language": "Rust",
       "description": "A Rust implementation of PromQL",
-      "pushed_at": "2026-12-19T12:18:42Z",
+      "pushed_at": "2026-12-19T20:40:43Z",
       "included": false,
       "reason": "name does not end in _exporter or -exporter"
     },
@@ -454,7 +454,7 @@
       "fork": false,
       "language": "Go",
       "description": "A Prometheus exporter that exposes Windows system and application metrics.",
-      "pushed_at": "2026-12-19T07:04:28Z",
+      "pushed_at": "2026-12-19T14:24:54Z",
       "included": true,
       "reason": "name ends in exporter"
     },
@@ -497,7 +497,7 @@
       "fork": false,
       "language": "Go",
       "description": "Prometheus Alertmanager",
-      "pushed_at": "2026-12-17T08:03:29Z",
+      "pushed_at": "2026-12-19T16:58:36Z",
       "included": false,
       "reason": "name does not end in _exporter or -exporter"
     },
@@ -561,7 +561,7 @@
       "fork": false,
       "language": "Java",
       "description": "Prometheus instrumentation library for JVM applications",
-      "pushed_at": "2026-12-19T07:52:18Z",
+      "pushed_at": "2026-12-19T23:33:23Z",
       "included": false,
       "reason": "name does not end in _exporter or -exporter"
     },
@@ -660,7 +660,7 @@
       "fork": false,
       "language": "Go",
       "description": "Go libraries shared across Prometheus components and libraries.",
-      "pushed_at": "2026-12-17T10:49:24Z",
+      "pushed_at": "2026-12-19T18:40:36Z",
       "included": false,
       "reason": "name does not end in _exporter or -exporter"
     },
@@ -823,7 +823,7 @@
       "fork": false,
       "language": "Go",
       "description": "Exports metrics from memcached servers for consumption by Prometheus.",
-      "pushed_at": "2026-12-18T16:13:31Z",
+      "pushed_at": "2026-12-19T13:39:44Z",
       "included": true,
       "reason": "name ends in exporter"
     },
@@ -856,7 +856,7 @@
       "fork": false,
       "language": "Go",
       "description": "Exporter for machine metrics",
-      "pushed_at": "2026-12-17T22:38:35Z",
+      "pushed_at": "2026-12-19T17:06:09Z",
       "included": true,
       "reason": "name ends in exporter"
     },
@@ -1040,7 +1040,7 @@
       "fork": false,
       "language": "Rust",
       "description": "[EXPERIMENTAL] Prometheus and OpenMetrics scraping, service discovery, relabeling, and exposition format decoding in Rust.",
-      "pushed_at": "2026-12-19T10:05:47Z",
+      "pushed_at": "2026-12-19T18:08:27Z",
       "included": false,
       "reason": "name does not end in _exporter or -exporter"
     },
