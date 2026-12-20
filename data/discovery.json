@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T03:01:50.593770188Z",
+  "generated_at": "2026-12-20T12:30:55.221930189Z",
   "repos": [
     {
       "owner": "prometheus-community",
@@ -310,9 +310,9 @@
       "name": "prometheus.rs",
       "archived": false,
       "fork": false,
-      "language": "Shell",
+      "language": "Rust",
       "description": "[EXPERIMENTAL] Prometheus in Rust.",
-      "pushed_at": "2026-12-19T12:10:35Z",
+      "pushed_at": "2026-12-20T11:11:36Z",
       "included": false,
       "reason": "name does not end in _exporter or -exporter"
     },
@@ -561,7 +561,7 @@
       "fork": false,
       "language": "Java",
       "description": "Prometheus instrumentation library for JVM applications",
-      "pushed_at": "2026-12-19T23:33:23Z",
+      "pushed_at": "2026-12-20T07:42:07Z",
       "included": false,
       "reason": "name does not end in _exporter or -exporter"
     },
@@ -952,7 +952,7 @@
       "fork": false,
       "language": "Go",
       "description": "The Prometheus monitoring system and time series database.",
-      "pushed_at": "2026-12-19T10:46:17Z",
+      "pushed_at": "2026-12-20T08:18:12Z",
       "included": false,
       "reason": "name does not end in _exporter or -exporter"
     },
