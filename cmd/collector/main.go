@@ -102,6 +102,14 @@ func run(cfgPath, outPath string) error {
 			fmt.Fprintf(os.Stderr, "%s: %v\n", full, err)
 			out.Failed++
 			res = RepoResult{Owner: owner, Name: name, Error: err.Error()}
+		} else {
+			addFromClone(ctx, &res, now)
+			if res.UnreleasedNote != "" {
+				fmt.Fprintf(os.Stderr, "%s: unreleased unknown: %s\n", full, res.UnreleasedNote)
+			}
+			if res.DependenciesNote != "" {
+				fmt.Fprintf(os.Stderr, "%s: go.mod date unknown: %s\n", full, res.DependenciesNote)
+			}
 		}
 		res.Mine = mine[strings.ToLower(full)]
 		out.Repos = append(out.Repos, res)

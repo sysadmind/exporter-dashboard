@@ -23,17 +23,21 @@ type Release struct {
 }
 
 type RepoResult struct {
-	Owner         string         `json:"owner"`
-	Name          string         `json:"name"`
-	Mine          bool           `json:"mine"`
-	DefaultBranch string         `json:"default_branch,omitempty"`
-	PRs           *Stats         `json:"prs,omitempty"`         // human, non-draft
-	DraftPRs      *Stats         `json:"draft_prs,omitempty"`   // human drafts
-	BotPRs        *Stats         `json:"bot_prs,omitempty"`     // bot PRs, drafts included
-	BotAuthors    map[string]int `json:"bot_authors,omitempty"` // bot login -> open PR count
-	Issues        *Stats         `json:"issues,omitempty"`
-	LastRelease   *Release       `json:"last_release"` // null: none, or unknown
-	Error         string         `json:"error,omitempty"`
+	Owner            string         `json:"owner"`
+	Name             string         `json:"name"`
+	Mine             bool           `json:"mine"`
+	DefaultBranch    string         `json:"default_branch,omitempty"`
+	PRs              *Stats         `json:"prs,omitempty"`         // human, non-draft
+	DraftPRs         *Stats         `json:"draft_prs,omitempty"`   // human drafts
+	BotPRs           *Stats         `json:"bot_prs,omitempty"`     // bot PRs, drafts included
+	BotAuthors       map[string]int `json:"bot_authors,omitempty"` // bot login -> open PR count
+	Issues           *Stats         `json:"issues,omitempty"`
+	LastRelease      *Release       `json:"last_release"` // null: none, or unknown
+	Unreleased       *Unreleased    `json:"unreleased"`   // null: unknown, see UnreleasedNote
+	UnreleasedNote   string         `json:"unreleased_note,omitempty"`
+	Dependencies     *Dependencies  `json:"dependencies"` // null: unknown, see DependenciesNote
+	DependenciesNote string         `json:"dependencies_note,omitempty"`
+	Error            string         `json:"error,omitempty"`
 }
 
 type item struct {
@@ -150,6 +154,14 @@ func collectRepo(ctx context.Context, c *ghClient, owner, name string, now time.
 	res.DraftPRs = stats(draft, now)
 	res.BotPRs = stats(bot, now)
 	res.Issues = stats(iss, now)
+
+	// A failure here only loses the bot-merge date, not the whole repo.
+	if merged, err := fetchMergedPRs(ctx, c, owner, name); err == nil {
+		if t := lastBotMerge(merged); t != nil {
+			age := round1(now.Sub(*t).Hours() / 24)
+			res.Dependencies = &Dependencies{BotMergedAt: t, BotMergedAgeDay: &age}
+		}
+	}
 	return res, nil
 }
 

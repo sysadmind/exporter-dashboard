@@ -58,8 +58,16 @@
   .sub { color: var(--muted); font-size: 12px; font-weight: 400; }
   .mine { background: var(--accent-soft); color: var(--prom-7); border-radius: 999px; padding: 0 .45rem; font-size: 11px; font-weight: 600; margin-left: .35rem; }
   .heat-ok { color: var(--heat-ok); } .heat-warn { color: var(--heat-warn); } .heat-hot { color: var(--heat-hot); } .heat-bad { color: var(--heat-bad); font-weight: 600; }
+  tr.clickable { cursor: pointer; }
+  tr.detailrow:hover { background: none; }
+  tr.detailrow td { white-space: normal; text-align: left; background: var(--surface-2); }
+  dl.detail { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: .5rem 1.5rem; margin: 0; }
+  dl.detail dt { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+  dl.detail dd { margin: 0; }
+  .sub.heat-ok { color: var(--heat-ok); } .sub.heat-warn { color: var(--heat-warn); } .sub.heat-hot { color: var(--heat-hot); } .sub.heat-bad { color: var(--heat-bad); }
   tr.err td { color: var(--heat-bad); }
   a { color: var(--link); text-decoration: none; } a:hover { text-decoration: underline; }
+  .hint { padding: .5rem 1rem; color: var(--muted); font-size: 12px; border-top: 1px solid var(--line); }
   #error { color: var(--heat-bad); padding: 1rem; }
   footer { max-width: 1280px; margin: 0 auto; padding: 0 1.5rem 2rem; color: var(--muted); font-size: 12px; }
 </style>
@@ -67,7 +75,7 @@
 <body>
 <header class="top"><div class="inner">
   <h1>Exporter health</h1>
-  <p class="tagline">Open PRs, issues and releases across Prometheus exporters</p>
+  <p class="tagline">Open PRs, issues, releases, unreleased code and dependency updates across Prometheus exporters</p>
 </div></header>
 <main>
   <div class="stats" id="stats"></div>
@@ -80,42 +88,64 @@
     <div class="scroll">
       <table id="t"><thead><tr></tr></thead><tbody></tbody></table>
     </div>
+    <div class="hint">Click a row for more metrics.</div>
   </div>
 </main>
 <footer id="meta">Loading…</footer>
 <script>
 // Each column: label, sort value (null = unknown, sorts last), cell renderer.
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const gh = (r, path) => `https://github.com/${r.owner}/${r.name}${path}`;
+const link = (href, text) => { const a = el('a', '', text); a.href = href; return a; };
+const sub = text => el('div', 'sub', text);
+const botQ = '+-author:app/dependabot+-author:app/renovate';
+
+// Main table: the columns that fit on one screen. Everything else is in the
+// detail row (see details below). Each column: label, sort value (null =
+// unknown, sorts last), cell renderer.
 const cols = [
   {k: 'repo', label: 'Repo', val: r => r.owner + '/' + r.name,
-   cell: (td, r) => { const a = document.createElement('a'); a.href = `https://github.com/${r.owner}/${r.name}`; a.textContent = r.name; td.append(a);
-                      const s = document.createElement('div'); s.className = 'sub'; s.textContent = r.owner; td.append(s);
-                      if (r.mine) { const m = document.createElement('span'); m.className = 'mine'; m.textContent = 'mine'; a.after(m); } }},
-  {k: 'open', label: 'Open PRs', val: r => r.prs ? r.prs.count + r.draft_prs.count + r.bot_prs.count : null, link: r => `/${r.owner}/${r.name}/pulls?q=is:pr+is:open`},
-  {k: 'prs', label: 'Ready PRs', val: r => r.prs?.count, link: r => `/${r.owner}/${r.name}/pulls?q=is:pr+is:open+draft:false+-author:app/dependabot+-author:app/renovate`},
+   cell: (td, r) => { const a = link(gh(r, ''), r.name); a.onclick = e => e.stopPropagation(); td.append(a, sub(r.owner));
+                      if (r.mine) a.after(el('span', 'mine', 'mine')); }},
+  {k: 'prs', label: 'Ready PRs', val: r => r.prs?.count, link: r => `/${r.owner}/${r.name}/pulls?q=is:pr+is:open+draft:false${botQ}`},
   {k: 'prold', label: 'Oldest PR', val: r => r.prs?.oldest_age_days, fmt: ageFmt, heat},
-  {k: 'prmed', label: 'Median PR', val: r => r.prs?.median_age_days, fmt: ageFmt},
-  {k: 'drafts', label: 'Drafts', val: r => r.draft_prs?.count, link: r => `/${r.owner}/${r.name}/pulls?q=is:pr+is:open+draft:true+-author:app/dependabot+-author:app/renovate`},
-  {k: 'bots', label: 'Bot PRs', val: r => r.bot_prs?.count,
-   cell: (td, r) => { // one link per bot: GitHub search keeps only the last author: qualifier
-                      const bots = Object.entries(r.bot_authors || {}).sort((x, y) => y[1] - x[1]);
-                      if (!r.bot_prs) { td.className = 'unknown'; td.textContent = 'unknown'; return; }
-                      if (!bots.length) { td.textContent = '0'; return; }
-                      bots.forEach(([login, n], i) => {
-                        if (i) td.append(document.createElement('br'));
-                        const a = document.createElement('a'); a.href = `https://github.com/${r.owner}/${r.name}/pulls?q=is:pr+is:open+author:app/${encodeURIComponent(login)}`;
-                        a.textContent = `${n} ${login}`; td.append(a);
-                      }); }},
-  {k: 'issues', label: 'Open issues', val: r => r.issues?.count, link: r => `/${r.owner}/${r.name}/issues`},
-  {k: 'isold', label: 'Oldest issue', val: r => r.issues?.oldest_age_days, fmt: ageFmt, heat},
+  {k: 'issues', label: 'Issues', val: r => r.issues?.count, link: r => `/${r.owner}/${r.name}/issues`},
   {k: 'rel', label: 'Last release', val: r => r.last_release?.age_days,
    cell: (td, r) => { if (!r.last_release) { td.className = 'unknown'; td.textContent = r.error ? 'unknown' : 'none'; return; }
-                      const a = document.createElement('a'); a.href = `https://github.com/${r.owner}/${r.name}/releases/tag/${r.last_release.tag}`; a.textContent = r.last_release.tag; td.append(a);
-                      const s = document.createElement('div'); s.className = 'sub'; s.textContent = r.last_release.published_at.slice(0, 10); td.append(s); }},
-  {k: 'relage', label: 'Release age', val: r => r.last_release?.age_days,
-   cell: (td, r) => { if (!r.last_release) { td.className = 'unknown'; td.textContent = r.error ? 'unknown' : 'none'; return; }
-                      td.textContent = ageFmt(r.last_release.age_days); td.className = heat(r.last_release.age_days);
-                      const s = document.createElement('div'); s.className = 'sub'; s.textContent = Math.floor(r.last_release.age_days) + 'd'; td.append(s); }},
+                      td.append(link(gh(r, `/releases/tag/${r.last_release.tag}`), r.last_release.tag));
+                      const s = sub(ageFmt(r.last_release.age_days) + ' ago'); s.className += ' ' + heat(r.last_release.age_days); td.append(s); }},
+  {k: 'unrel', label: 'Unreleased', val: r => r.unreleased?.human_commits,
+   cell: (td, r) => { const u = r.unreleased; if (!u) return unknownCell(td, r, r.unreleased_note);
+                      td.append(link(compareURL(r), u.human_commits));
+                      const s = sub(`+${u.bot_commits} bot`); if (u.base_source === 'tag') s.title = 'No GitHub release; compared against the highest semver tag'; td.append(s); }},
+  {k: 'gomod', label: 'Deps updated', val: r => r.dependencies?.go_mod_age_days,
+   cell: (td, r) => { const d = r.dependencies; if (d?.go_mod_age_days == null) return unknownCell(td, r, r.dependencies_note);
+                      td.textContent = ageFmt(d.go_mod_age_days); td.className = heat(d.go_mod_age_days); }},
 ];
+
+// Detail row: the remaining metrics, as label/value pairs.
+const details = r => {
+  const u = r.unreleased, d = r.dependencies, out = [];
+  const num = (label, v, href) => out.push([label, v == null ? null : (href ? link(href, v) : String(v))]);
+  const age = (label, v) => out.push([label, v == null ? null : ageFmt(v)]);
+  num('Open PRs (all)', r.prs ? r.prs.count + r.draft_prs.count + r.bot_prs.count : null, gh(r, '/pulls'));
+  num('Draft PRs', r.draft_prs?.count, gh(r, `/pulls?q=is:pr+is:open+draft:true${botQ}`));
+  age('Median PR age', r.prs?.median_age_days);
+  const bots = Object.entries(r.bot_authors || {}).sort((x, y) => y[1] - x[1]);
+  const bw = el('span');
+  bots.forEach(([login, n], i) => { if (i) bw.append(', '); bw.append(link(gh(r, `/pulls?q=is:pr+is:open+author:app/${encodeURIComponent(login)}`), `${n} ${login}`)); });
+  out.push(['Bot PRs', r.bot_prs ? (bots.length ? bw : '0') : null]);
+  age('Oldest issue', r.issues?.oldest_age_days);
+  out.push(['Released', r.last_release ? r.last_release.published_at.slice(0, 10) : null]);
+  age('Oldest unreleased', u ? u.oldest_human_age_days ?? 0 : null);
+  out.push(['Unreleased base', u ? `${u.base_tag} (${u.base_source === 'tag' ? 'highest tag' : 'release'})` : null]);
+  out.push(['Unreleased lines', u ? `+${u.lines_added.toLocaleString()} \u2212${u.lines_deleted.toLocaleString()} (no vendor/)` : null]);
+  out.push(['go.mod changed', d?.go_mod_changed_at ? d.go_mod_changed_at.slice(0, 10) + (d.go_mod_change_by_bot ? ' by bot' : '') : null]);
+  out.push(['Bot PR merged', d?.bot_pr_merged_at ? `${d.bot_pr_merged_at.slice(0, 10)} (${ageFmt(d.bot_pr_merged_age_days)} ago)` : null]);
+  return out;
+};
+function unknownCell(td, r, why) { td.className = 'unknown'; td.textContent = 'unknown'; if (why) td.title = why; }
+function compareURL(r) { const u = r.unreleased; return `https://github.com/${r.owner}/${r.name}/compare/${encodeURIComponent(u.base_tag)}...${encodeURIComponent(r.default_branch)}`; }
 // Visual age scale only; these are not the maintainer-attention flags.
 function heat(d) { return d == null ? '' : d < 30 ? 'heat-ok' : d <= 90 ? 'heat-warn' : d <= 365 ? 'heat-hot' : 'heat-bad'; }
 function ageFmt(d) {
@@ -125,6 +155,7 @@ function ageFmt(d) {
   return (d / 365).toFixed(1) + 'y';
 }
 
+const open = new Set();
 let data = null, sortKey = 'prold', sortDir = -1;
 const $ = s => document.querySelector(s);
 
@@ -154,7 +185,20 @@ function render() {
       }
       tr.append(td);
     }
+    tr.className += ' clickable';
+    const key = r.owner + '/' + r.name;
+    tr.onclick = () => { open.has(key) ? open.delete(key) : open.add(key); render(); };
     tb.append(tr);
+    if (open.has(key)) {
+      const dt = document.createElement('tr'), td = document.createElement('td'), dl = el('dl', 'detail');
+      dt.className = 'detailrow'; td.colSpan = cols.length;
+      for (const [label, v] of details(r)) {
+        const item = el('div'); item.append(el('dt', '', label));
+        const dd = el('dd'); if (v == null) { dd.className = 'unknown'; dd.textContent = 'unknown'; } else dd.append(v);
+        item.append(dd); dl.append(item);
+      }
+      td.append(dl); dt.append(td); tb.append(dt);
+    }
   }
   document.querySelectorAll('th').forEach(th => th.removeAttribute('aria-sort'));
   const th = $(`th[data-k="${sortKey}"]`);
