@@ -22,6 +22,10 @@ type config struct {
 	Include []string `yaml:"include"`
 	Exclude []string `yaml:"exclude"`
 	Mine    []string `yaml:"mine"`
+
+	// Reviewers lists trusted reviewers per repo (owner/name) who are not in
+	// MAINTAINERS.md. Their reviews count as maintainer responses.
+	Reviewers map[string][]string `yaml:"reviewers"`
 }
 
 type output struct {
@@ -92,6 +96,12 @@ func run(cfgPath, outPath string) error {
 	for _, m := range cfg.Mine {
 		mine[strings.ToLower(m)] = true
 	}
+	cachePath := filepath.Join(filepath.Dir(outPath), "triage-cache.json")
+	cache := loadTriageCache(cachePath)
+	reviewers := map[string][]string{}
+	for k, v := range cfg.Reviewers {
+		reviewers[strings.ToLower(k)] = v
+	}
 	for _, full := range names {
 		owner, name, ok := strings.Cut(full, "/")
 		if !ok {
@@ -112,6 +122,9 @@ func run(cfgPath, outPath string) error {
 			}
 		}
 		res.Mine = mine[strings.ToLower(full)]
+		if res.Mine && res.Error == "" {
+			addQueue(ctx, client, &res, cache, reviewers[strings.ToLower(full)], now)
+		}
 		out.Repos = append(out.Repos, res)
 	}
 
@@ -123,6 +136,10 @@ func run(cfgPath, outPath string) error {
 		if err := os.WriteFile(filepath.Join(filepath.Dir(outPath), "discovery.json"), append(db, '\n'), 0o644); err != nil {
 			return err
 		}
+	}
+
+	if err := cache.save(cachePath, out.Repos); err != nil {
+		fmt.Fprintln(os.Stderr, "triage cache:", err)
 	}
 
 	b, err := json.MarshalIndent(out, "", "  ")

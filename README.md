@@ -8,9 +8,10 @@ See `plan.md` for the design and `TODO.md` for open items.
 ## Layout
 
 - `cmd/collector/` collects data with the GitHub GraphQL API and writes JSON.
-- `config/repos.yaml` lists orgs to scan, plus `include`, `exclude` and `mine`.
+- `config/repos.yaml` lists orgs to scan, plus `include`, `exclude`, `mine` and `reviewers` (trusted reviewers missing from `MAINTAINERS.md`).
 - `web/index.html` is the page. It reads `data/latest.json`; `web/data` is a symlink to `../data`.
 - `data/latest.json` is the latest collection. `data/history/` has one file per day.
+- `data/triage-cache.json` caches per-PR history facts (who the PR waits on), keyed by the PR's `updatedAt`, so unchanged PRs are not re-fetched.
 - `data/discovery.json` lists every repo in the scanned orgs with why it was included or skipped.
 
 ## Run locally
@@ -43,3 +44,9 @@ One-time setup after pushing the repo:
 
 Notes: scheduled runs can start late, and GitHub disables schedules in public
 repos after 60 days without activity. The page shows the collection time.
+
+## PR triage
+
+Every repo gets `triage`: open PRs counted by section (merge, quick, review, approve, ci, rebase, author, draft, bot) from cheap fields only, plus an `actionable` count.
+
+Repos under `mine` also get `queue`, a ranked list of their open PRs. It reads each PR's comments, reviews and commits to tell who the PR is waiting on, using the same rules as the `triage-board.py` scripts in those repos. If history can't be fetched for a PR (error, or fewer than 200 GraphQL points left), it falls back to the cheap classification with a note.

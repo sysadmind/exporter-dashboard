@@ -32,22 +32,48 @@ type RepoResult struct {
 	BotPRs           *Stats         `json:"bot_prs,omitempty"`     // bot PRs, drafts included
 	BotAuthors       map[string]int `json:"bot_authors,omitempty"` // bot login -> open PR count
 	Issues           *Stats         `json:"issues,omitempty"`
+	Triage           *Triage        `json:"triage,omitempty"` // PR sections; refined by Queue when present
+	Queue            []QueueItem    `json:"queue,omitempty"`  // ranked open PRs, only for repos you maintain
+	QueueNote        string         `json:"queue_note,omitempty"`
 	LastRelease      *Release       `json:"last_release"` // null: none, or unknown
 	Unreleased       *Unreleased    `json:"unreleased"`   // null: unknown, see UnreleasedNote
 	UnreleasedNote   string         `json:"unreleased_note,omitempty"`
 	Dependencies     *Dependencies  `json:"dependencies"` // null: unknown, see DependenciesNote
 	DependenciesNote string         `json:"dependencies_note,omitempty"`
 	Error            string         `json:"error,omitempty"`
+
+	prs []item // slim open PRs, kept for the queue step
 }
 
 type item struct {
 	Number    int       `json:"number"`
+	Title     string    `json:"title"`
+	URL       string    `json:"url"`
 	CreatedAt time.Time `json:"createdAt"`
 	IsDraft   bool      `json:"isDraft"`
 	Author    *struct {
 		Login    string `json:"login"`
 		Typename string `json:"__typename"`
 	} `json:"author"`
+
+	// Slim PR fields, used by triage. Absent for issues.
+	UpdatedAt      time.Time `json:"updatedAt"`
+	Mergeable      string    `json:"mergeable"`
+	ReviewDecision string    `json:"reviewDecision"`
+	Additions      int       `json:"additions"`
+	Deletions      int       `json:"deletions"`
+	Commits        *struct {
+		Nodes []struct {
+			Commit struct {
+				StatusCheckRollup *struct{ State string } `json:"statusCheckRollup"`
+				CheckSuites       struct {
+					Nodes []struct {
+						Conclusion string `json:"conclusion"`
+					} `json:"nodes"`
+				} `json:"checkSuites"`
+			} `json:"commit"`
+		} `json:"nodes"`
+	} `json:"commits"`
 }
 
 type connection struct {
@@ -73,7 +99,13 @@ query($owner: String!, $name: String!, $after: String) {
     pullRequests(states: OPEN, first: 100, after: $after) {
       totalCount
       pageInfo { hasNextPage endCursor }
-      nodes { number createdAt isDraft author { login __typename } }
+      nodes {
+        number title url createdAt updatedAt isDraft mergeable reviewDecision additions deletions
+        author { login __typename }
+        commits(last: 1) {
+          nodes { commit { statusCheckRollup { state } checkSuites(first: 10) { nodes { conclusion } } } }
+        }
+      }
     }
   }
 }`
@@ -154,6 +186,8 @@ func collectRepo(ctx context.Context, c *ghClient, owner, name string, now time.
 	res.DraftPRs = stats(draft, now)
 	res.BotPRs = stats(bot, now)
 	res.Issues = stats(iss, now)
+	res.Triage = triagePRs(prs)
+	res.prs = prs
 
 	// A failure here only loses the bot-merge date, not the whole repo.
 	if merged, err := fetchMergedPRs(ctx, c, owner, name); err == nil {

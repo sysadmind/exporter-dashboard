@@ -15,3 +15,9 @@ exclude: []
 mine:
   - prometheus-community/postgres_exporter
   - prometheus-community/elasticsearch_exporter
+
+# Trusted reviewers per repo who are not in MAINTAINERS.md. Their reviews count
+# as maintainer responses when building the queue for `mine` repos.
+reviewers:
+  prometheus-community/postgres_exporter:
+    - arthursens
