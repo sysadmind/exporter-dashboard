@@ -50,3 +50,9 @@ repos after 60 days without activity. The page shows the collection time.
 Every repo gets `triage`: open PRs counted by section (merge, quick, review, approve, ci, rebase, author, draft, bot) from cheap fields only, plus an `actionable` count.
 
 Repos under `mine` also get `queue`, a ranked list of their open PRs. It reads each PR's comments, reviews and commits to tell who the PR is waiting on, using the same rules as the `triage-board.py` scripts in those repos. If history can't be fetched for a PR (error, or fewer than 200 GraphQL points left), it falls back to the cheap classification with a note.
+
+The same repos get `issue_queue`: `response` (no maintainer reply, active in the last 90 days), `active`, `pr` (an open PR is linked to close it) and `stale` (no human comment for 90 days). Unanswered old issues are `stale` with a "never answered" note. Issues are re-read every night; they are cheap enough not to need a cache.
+
+Each run ends by logging its GraphQL query count, points spent and points left. History files in `data/history/` leave out both queues.
+
+If a repo fails to collect, its previous data is kept with `error` and `stale_since` (when that data was collected), and the page marks it stale. Ages in kept data are as of that time.

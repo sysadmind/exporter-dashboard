@@ -143,7 +143,6 @@ type fullPR struct {
 
 const historyQuery = `
 query($owner: String!, $name: String!, $number: Int!) {
-  rateLimit { cost remaining }
   repository(owner: $owner, name: $name) {
     pullRequest(number: $number) {
       authorAssociation
@@ -393,8 +392,11 @@ func classifyFull(p item, f PRFacts) QueueItem {
 		}
 		notes = append(notes, fmt.Sprintf("%d unresolved thread%s", f.Unresolved, s))
 	}
-	if p.Mergeable == "CONFLICTING" {
+	switch p.Mergeable {
+	case "CONFLICTING":
 		notes = append(notes, "conflicts")
+	case "UNKNOWN":
+		notes = append(notes, "conflicts not checked yet")
 	}
 
 	// For PRs waiting on the author, count from the last maintainer action.
@@ -418,10 +420,8 @@ func newQueueItem(p item, section string, since *time.Time, notes []string) Queu
 
 // ---- Orchestration ----
 
-// addQueue fills res.Queue for a repo you maintain. Failures leave the queue
-// unknown with a note; they never fail the repo.
-func addQueue(ctx context.Context, c *ghClient, res *RepoResult, cache *triageCache, extra []string, now time.Time) {
-	full := res.Owner + "/" + res.Name
+// fetchMaintainers returns the handles in MAINTAINERS.md plus extra.
+func fetchMaintainers(ctx context.Context, c *ghClient, res *RepoResult, extra []string) (map[string]bool, error) {
 	vars := map[string]any{"owner": res.Owner, "name": res.Name}
 
 	var m struct {
@@ -430,8 +430,7 @@ func addQueue(ctx context.Context, c *ghClient, res *RepoResult, cache *triageCa
 		} `json:"repository"`
 	}
 	if err := c.query(ctx, maintainersQuery, vars, &m); err != nil {
-		res.QueueNote = "MAINTAINERS.md: " + err.Error()
-		return
+		return nil, fmt.Errorf("MAINTAINERS.md: %w", err)
 	}
 	maintainers := map[string]bool{}
 	if m.Repository.Object != nil {
@@ -441,21 +440,28 @@ func addQueue(ctx context.Context, c *ghClient, res *RepoResult, cache *triageCa
 		maintainers[strings.ToLower(r)] = true
 	}
 	if len(maintainers) == 0 {
-		res.QueueNote = "no maintainers found in MAINTAINERS.md"
-		return
+		return nil, fmt.Errorf("no maintainers found in MAINTAINERS.md")
 	}
+	return maintainers, nil
+}
 
+// addQueue fills res.Queue for a repo you maintain. PRs whose history can't be
+// read fall back to the tier-1 classification; they never fail the repo.
+func addQueue(ctx context.Context, c *ghClient, res *RepoResult, cache *triageCache, maintainers map[string]bool) {
+	full := res.Owner + "/" + res.Name
 	key := strings.ToLower(full)
 	old := cache.Repos[key]
 	rc := &repoCache{Maintainers: maintainerKey(maintainers), PRs: map[int]PRFacts{}}
 	if old != nil && old.Maintainers == rc.Maintainers {
-		for n, f := range old.PRs {
-			rc.PRs[n] = f
+		// Only open PRs are carried over, so closed ones drop out of the cache.
+		for _, p := range res.prs {
+			if f, ok := old.PRs[p.Number]; ok {
+				rc.PRs[p.Number] = f
+			}
 		}
 	}
 
 	var fetched, reused, failed, skipped int
-	remaining := -1
 	var queue []QueueItem
 	for _, p := range res.prs {
 		if p.IsDraft || isBot(p) { // never need history
@@ -468,14 +474,12 @@ func addQueue(ctx context.Context, c *ghClient, res *RepoResult, cache *triageCa
 			continue
 		}
 		delete(rc.PRs, p.Number)
-		if remaining >= 0 && remaining < minRemaining {
+		if c.lowOnPoints() {
 			skipped++
 			queue = append(queue, fallbackItem(p, "history not fetched: rate limit"))
 			continue
 		}
-		var h fullPR
 		var r struct {
-			RateLimit  struct{ Remaining int } `json:"rateLimit"`
 			Repository struct {
 				PullRequest *fullPR `json:"pullRequest"`
 			} `json:"repository"`
@@ -486,9 +490,7 @@ func addQueue(ctx context.Context, c *ghClient, res *RepoResult, cache *triageCa
 			queue = append(queue, fallbackItem(p, "history unavailable"))
 			continue
 		}
-		remaining = r.RateLimit.Remaining
-		h = *r.Repository.PullRequest
-		f := computeFacts(p, h, maintainers)
+		f := computeFacts(p, *r.Repository.PullRequest, maintainers)
 		rc.PRs[p.Number] = f
 		fetched++
 		queue = append(queue, classifyFull(p, f))
@@ -498,8 +500,8 @@ func addQueue(ctx context.Context, c *ghClient, res *RepoResult, cache *triageCa
 	sortQueue(queue)
 	res.Queue = queue
 	res.Triage = triageFromQueue(queue)
-	fmt.Fprintf(os.Stderr, "%s: queue %d PRs (%d fetched, %d cached, %d failed, %d skipped), %d points left\n",
-		full, len(queue), fetched, reused, failed, skipped, remaining)
+	fmt.Fprintf(os.Stderr, "%s: queue %d PRs (%d fetched, %d cached, %d failed, %d skipped)\n",
+		full, len(queue), fetched, reused, failed, skipped)
 }
 
 // fallbackItem classifies from tier-1 fields alone and says so.

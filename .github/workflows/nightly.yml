@@ -40,7 +40,8 @@ jobs:
       - name: Save history
         run: |
           mkdir -p data/history
-          cp data/latest.json "data/history/$(date -u +%F).json"
+          # Queues are a to-do list, not a metric; leaving them out keeps history small.
+          jq 'del(.repos[].queue, .repos[].issue_queue)' data/latest.json > "data/history/$(date -u +%F).json"
 
       # Commits made with GITHUB_TOKEN do not trigger other workflows (including
       # a Pages build), so the deploy below runs in this same job.

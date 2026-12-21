@@ -59,7 +59,7 @@ func run(cfgPath, outPath string) error {
 	if err != nil {
 		return err
 	}
-	client := &ghClient{token: token}
+	client := &ghClient{token: token, wait: 3 * time.Second}
 	now := time.Now().UTC()
 	out := output{CollectedAt: now}
 
@@ -90,7 +90,8 @@ func run(cfgPath, outPath string) error {
 		}
 	}
 	sort.Strings(names)
-	logRepoChanges(outPath, names)
+	prev := loadPrevious(outPath)
+	logRepoChanges(prev, names)
 
 	mine := map[string]bool{}
 	for _, m := range cfg.Mine {
@@ -111,7 +112,7 @@ func run(cfgPath, outPath string) error {
 		if err != nil {
 			fmt.Fprintf(os.Stderr, "%s: %v\n", full, err)
 			out.Failed++
-			res = RepoResult{Owner: owner, Name: name, Error: err.Error()}
+			res = staleResult(prev, owner, name, err)
 		} else {
 			addFromClone(ctx, &res, now)
 			if res.UnreleasedNote != "" {
@@ -123,10 +124,17 @@ func run(cfgPath, outPath string) error {
 		}
 		res.Mine = mine[strings.ToLower(full)]
 		if res.Mine && res.Error == "" {
-			addQueue(ctx, client, &res, cache, reviewers[strings.ToLower(full)], now)
+			maintainers, err := fetchMaintainers(ctx, client, &res, reviewers[strings.ToLower(full)])
+			if err != nil {
+				res.QueueNote, res.IssueQueueNote = err.Error(), err.Error()
+			} else {
+				addQueue(ctx, client, &res, cache, maintainers)
+				addIssueQueue(ctx, client, &res, maintainers, now)
+			}
 		}
 		out.Repos = append(out.Repos, res)
 	}
+	fmt.Fprintln(os.Stderr, client.usage())
 
 	if len(decisions) > 0 {
 		db, err := json.MarshalIndent(discoveryFile{GeneratedAt: now, Repos: decisions}, "", "  ")
@@ -165,14 +173,43 @@ func findToken() (string, error) {
 	return strings.TrimSpace(string(b)), nil
 }
 
-// logRepoChanges prints repos added or dropped since the previous output.
-func logRepoChanges(outPath string, cur []string) {
-	raw, err := os.ReadFile(outPath)
+// loadPrevious reads the last run's output; nil if there is none to read.
+func loadPrevious(path string) *output {
+	raw, err := os.ReadFile(path)
 	if err != nil {
-		return
+		return nil
 	}
 	var prev output
-	if json.Unmarshal(raw, &prev) != nil {
+	if err := json.Unmarshal(raw, &prev); err != nil {
+		fmt.Fprintln(os.Stderr, "previous output unreadable:", err)
+		return nil
+	}
+	return &prev
+}
+
+// staleResult stands in for a repo that failed to collect. It keeps the
+// previous run's data, marked with when that data was collected. A repo with no
+// earlier data has only the error.
+func staleResult(prev *output, owner, name string, cause error) RepoResult {
+	if prev != nil {
+		for _, r := range prev.Repos {
+			if !strings.EqualFold(r.Owner, owner) || !strings.EqualFold(r.Name, name) || r.PRs == nil {
+				continue
+			}
+			if r.StaleSince == nil { // otherwise it was already stale: keep the older date
+				at := prev.CollectedAt
+				r.StaleSince = &at
+			}
+			r.Error = cause.Error()
+			return r
+		}
+	}
+	return RepoResult{Owner: owner, Name: name, Error: cause.Error()}
+}
+
+// logRepoChanges prints repos added or dropped since the previous output.
+func logRepoChanges(prev *output, cur []string) {
+	if prev == nil {
 		return
 	}
 	var names []string

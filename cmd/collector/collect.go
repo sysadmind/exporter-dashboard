@@ -35,12 +35,15 @@ type RepoResult struct {
 	Triage           *Triage        `json:"triage,omitempty"` // PR sections; refined by Queue when present
 	Queue            []QueueItem    `json:"queue,omitempty"`  // ranked open PRs, only for repos you maintain
 	QueueNote        string         `json:"queue_note,omitempty"`
+	IssueQueue       []IssueItem    `json:"issue_queue,omitempty"` // ranked open issues, same repos
+	IssueQueueNote   string         `json:"issue_queue_note,omitempty"`
 	LastRelease      *Release       `json:"last_release"` // null: none, or unknown
 	Unreleased       *Unreleased    `json:"unreleased"`   // null: unknown, see UnreleasedNote
 	UnreleasedNote   string         `json:"unreleased_note,omitempty"`
 	Dependencies     *Dependencies  `json:"dependencies"` // null: unknown, see DependenciesNote
 	DependenciesNote string         `json:"dependencies_note,omitempty"`
 	Error            string         `json:"error,omitempty"`
+	StaleSince       *time.Time     `json:"stale_since,omitempty"` // set with Error: when the kept data was collected
 
 	prs []item // slim open PRs, kept for the queue step
 }
@@ -144,13 +147,7 @@ func collectRepo(ctx context.Context, c *ghClient, owner, name string, now time.
 		res.LastRelease = &Release{Tag: r.TagName, PublishedAt: r.PublishedAt, AgeDays: days(now.Sub(r.PublishedAt))}
 	}
 
-	prs, err := fetchAll(ctx, c, prQuery, vars, func(d []byte) (connection, error) {
-		var v struct {
-			Repository struct{ PullRequests connection }
-		}
-		err := jsonUnmarshal(d, &v)
-		return v.Repository.PullRequests, err
-	})
+	prs, err := fetchPRs(ctx, c, vars)
 	if err != nil {
 		return res, err
 	}
@@ -197,6 +194,37 @@ func collectRepo(ctx context.Context, c *ghClient, owner, name string, now time.
 		}
 	}
 	return res, nil
+}
+
+// fetchPRs lists open PRs. GitHub works out mergeability lazily and answers
+// UNKNOWN until it has, so ask again while any are unknown.
+func fetchPRs(ctx context.Context, c *ghClient, vars map[string]any) ([]item, error) {
+	for attempt := 1; ; attempt++ {
+		prs, err := fetchAll(ctx, c, prQuery, vars, func(d []byte) (connection, error) {
+			var v struct {
+				Repository struct{ PullRequests connection }
+			}
+			err := jsonUnmarshal(d, &v)
+			return v.Repository.PullRequests, err
+		})
+		if err != nil || attempt == 3 || !anyUnknownMergeable(prs) {
+			return prs, err
+		}
+		select {
+		case <-ctx.Done():
+			return nil, ctx.Err()
+		case <-time.After(time.Duration(attempt) * c.wait):
+		}
+	}
+}
+
+func anyUnknownMergeable(prs []item) bool {
+	for _, p := range prs {
+		if p.Mergeable == "UNKNOWN" {
+			return true
+		}
+	}
+	return false
 }
 
 func isBot(i item) bool {

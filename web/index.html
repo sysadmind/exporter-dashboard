@@ -66,6 +66,7 @@
   dl.detail dd { margin: 0; }
   .sub.heat-ok { color: var(--heat-ok); } .sub.heat-warn { color: var(--heat-warn); } .sub.heat-hot { color: var(--heat-hot); } .sub.heat-bad { color: var(--heat-bad); }
   tr.err td { color: var(--heat-bad); }
+  .stale { color: var(--heat-warn); border: 1px solid currentColor; border-radius: 999px; padding: 0 .45rem; font-size: 11px; font-weight: 600; margin-left: .35rem; }
   a { color: var(--link); text-decoration: none; } a:hover { text-decoration: underline; }
   .hint { padding: .5rem 1rem; color: var(--muted); font-size: 12px; border-top: 1px solid var(--line); }
   #error { color: var(--heat-bad); padding: 1rem; }
@@ -74,8 +75,13 @@
                  border-radius: 8px; padding: .35rem .9rem; cursor: pointer; }
   .tabs button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
   .repoq { margin-bottom: 1rem; }
-  .repoq > h2 { margin: 0; padding: .8rem 1rem .4rem; font-size: 1.1rem; }
-  .chips { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0 1rem .7rem; }
+  .repoq > summary { padding: .8rem 1rem .6rem; }
+  .repoq > summary h2 { display: inline; margin: 0; font-size: 1.1rem; }
+  .repoq > summary .chips { padding: .4rem 0 0; }
+  .repoq h3 { margin: 0; padding: .6rem 1rem; border-top: 1px solid var(--line); background: var(--surface-2); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  .queuebar { display: flex; gap: .5rem; justify-content: flex-end; margin-bottom: .75rem; }
+  .queuebar button { font: inherit; font-size: 12px; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: .2rem .6rem; cursor: pointer; }
+  .chips { display: flex; flex-wrap: wrap; gap: .4rem; }
   .chip { background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 0 .6rem; font-size: 12px; color: var(--muted); }
   .chip.act { background: var(--accent-soft); color: var(--prom-7); border-color: var(--prom-2); font-weight: 600; }
   .repoq details { border-top: 1px solid var(--line); }
@@ -131,7 +137,8 @@ const botQ = '+-author:app/dependabot+-author:app/renovate';
 const cols = [
   {k: 'repo', label: 'Repo', val: r => r.owner + '/' + r.name,
    cell: (td, r) => { const a = link(gh(r, ''), r.name); a.onclick = e => e.stopPropagation(); td.append(a, sub(r.owner));
-                      if (r.mine) a.after(el('span', 'mine', 'mine')); }},
+                      if (r.mine) a.after(el('span', 'mine', 'mine'));
+                      if (r.stale_since) a.after(staleBadge(r)); }},
   {k: 'prs', label: 'Ready PRs', val: r => r.prs?.count, link: r => `/${r.owner}/${r.name}/pulls?q=is:pr+is:open+draft:false${botQ}`},
   {k: 'act', label: 'Needs maintainer', val: r => r.triage?.actionable,
    cell: (td, r) => { if (!r.triage) return unknownCell(td, r); td.textContent = r.triage.actionable;
@@ -139,7 +146,7 @@ const cols = [
   {k: 'prold', label: 'Oldest PR', val: r => r.prs?.oldest_age_days, fmt: ageFmt, heat},
   {k: 'issues', label: 'Issues', val: r => r.issues?.count, link: r => `/${r.owner}/${r.name}/issues`},
   {k: 'rel', label: 'Last release', val: r => r.last_release?.age_days,
-   cell: (td, r) => { if (!r.last_release) { td.className = 'unknown'; td.textContent = r.error ? 'unknown' : 'none'; return; }
+   cell: (td, r) => { if (!r.last_release) { td.className = 'unknown'; td.textContent = r.error && !r.stale_since ? 'unknown' : 'none'; return; }
                       td.append(link(gh(r, `/releases/tag/${r.last_release.tag}`), r.last_release.tag));
                       const s = sub(ageFmt(r.last_release.age_days) + ' ago'); s.className += ' ' + heat(r.last_release.age_days); td.append(s); }},
   {k: 'unrel', label: 'Unreleased', val: r => r.unreleased?.human_commits,
@@ -173,6 +180,8 @@ const details = r => {
   out.push(['Bot PR merged', d?.bot_pr_merged_at ? `${d.bot_pr_merged_at.slice(0, 10)} (${ageFmt(d.bot_pr_merged_age_days)} ago)` : null]);
   return out;
 };
+const staleText = r => `Update failed; showing data from ${new Date(r.stale_since).toLocaleString()}`;
+function staleBadge(r) { const b = el('span', 'stale', 'stale'); b.title = `${staleText(r)}. ${r.error}`; return b; }
 function unknownCell(td, r, why) { td.className = 'unknown'; td.textContent = 'unknown'; if (why) td.title = why; }
 function compareURL(r) { const u = r.unreleased; return `https://github.com/${r.owner}/${r.name}/compare/${encodeURIComponent(u.base_tag)}...${encodeURIComponent(r.default_branch)}`; }
 // Visual age scale only; these are not the maintainer-attention flags.
@@ -198,44 +207,96 @@ const SECTIONS = [
 ];
 const safeURL = u => /^https:\/\/github\.com\//.test(u || '') ? u : null;
 
+const ISSUE_SECTIONS = [
+  {k: 'response', title: 'Needs first response', desc: 'Active in the last 90 days, no maintainer reply.', open: true},
+  {k: 'active', title: 'Active discussion', desc: 'Ones waiting on a maintainer come first.', open: true},
+  {k: 'pr', title: 'Has a PR', desc: 'An open PR is linked to close it.'},
+  {k: 'stale', title: 'Stale', desc: 'No human activity for 90 days or more. Candidates to close, longest quiet first.'},
+];
+
+// Collapsed repos are remembered in this browser.
+const COLLAPSED = 'collapsedRepos';
+function collapsedRepos() { try { return new Set(JSON.parse(localStorage.getItem(COLLAPSED)) || []); } catch { return new Set(); } }
+function setCollapsed(key, on) {
+  const c = collapsedRepos(); on ? c.add(key) : c.delete(key);
+  try { localStorage.setItem(COLLAPSED, JSON.stringify([...c])); } catch { /* storage blocked: not remembered */ }
+}
+
+const daysBefore = (from, t) => t ? Math.max(0, Math.floor((from - new Date(t)) / 864e5)) : null;
+const prLink = (i, label) => { const u = safeURL(i.url); return u ? link(u, label) : label; };
+const cell = (cls, content) => { const td = el('td', cls); if (content != null) td.append(content); return td; };
+const notesCell = list => { const td = el('td', 'wrap'); list.forEach(n => td.append(el('span', 'note', n))); return td; };
+const daysCell = d => cell('num ' + (d == null ? 'unknown' : ''), d == null ? 'unknown' : d + 'd');
+
+function sectionBlock(section, items, columns, row) {
+  const d = el('details'); d.open = !!section.open;
+  const sm = el('summary', '', `${section.title} (${items.length})`); sm.append(el('span', 'sub', section.desc)); d.append(sm);
+  const wrap = el('div', 'scroll'), t = el('table', 'queue'), thead = el('thead'), head = el('tr'), tb = el('tbody');
+  columns.forEach(([l, c]) => head.append(el('th', c, l)));
+  for (const i of items) { const tr = el('tr'); tr.append(...row(i)); tb.append(tr); }
+  thead.append(head); t.append(thead, tb); wrap.append(t); d.append(wrap);
+  return d;
+}
+
+function prBlocks(r, collected) {
+  if (!r.queue) return [el('div', 'empty', r.queue_note ? 'PR queue unknown: ' + r.queue_note : 'No open PRs in the queue.')];
+  const cols = [['PR', ''], ['Title', ''], ['Author', ''], ['CI', ''], ['Diff', 'num'], ['Waiting', 'num'], ['Notes', '']];
+  return SECTIONS.map(s => {
+    const items = r.queue.filter(i => i.section === s.k);
+    return items.length && sectionBlock(s, items, cols, i => [
+      cell('', prLink(i, '#' + i.number)), cell('wrap', i.title), cell('', i.author), cell('ci-' + i.ci, i.ci),
+      cell('num', `+${i.additions}/\u2212${i.deletions}`), daysCell(daysBefore(collected, i.since)), notesCell(i.notes || [])]);
+  }).filter(Boolean);
+}
+
+function issueBlocks(r, collected) {
+  if (!r.issue_queue) return [el('div', 'empty', r.issue_queue_note ? 'Issue queue unknown: ' + r.issue_queue_note : 'No issues in the queue.')];
+  const cols = [['Issue', ''], ['Title', ''], ['Author', ''], ['Reactions', 'num'], ['Comments', 'num'], ['Quiet for', 'num'], ['Labels and notes', '']];
+  return ISSUE_SECTIONS.map(s => {
+    const items = r.issue_queue.filter(i => i.section === s.k);
+    return items.length && sectionBlock(s, items, cols, i => [
+      cell('', prLink(i, '#' + i.number)), cell('wrap', i.title), cell('', i.author),
+      cell('num', String(i.reactions)), cell('num', String(i.comments)), daysCell(daysBefore(collected, i.last_activity)),
+      notesCell([...(i.labels || []), ...(i.notes || []), ...(i.linked_prs || []).map(n => 'PR #' + n)])]);
+  }).filter(Boolean);
+}
+
+function repoCard(r, collected) {
+  const key = r.owner + '/' + r.name;
+  const card = el('details', 'card repoq'); card.open = !collapsedRepos().has(key);
+  card.addEventListener('toggle', () => setCollapsed(key, !card.open));
+  const sm = el('summary'), h = el('h2'), a = link(gh(r, ''), key);
+  a.onclick = e => e.stopPropagation();
+  h.append(a); if (r.stale_since) h.append(staleBadge(r));
+  sm.append(h);
+  // The counts stay visible while the repo is collapsed.
+  const chips = el('div', 'chips');
+  if (r.queue) chips.append(el('span', 'chip act', `${r.triage.actionable} PRs need a maintainer`));
+  if (r.issue_queue) {
+    const n = k => r.issue_queue.filter(i => i.section === k).length;
+    chips.append(el('span', 'chip act', `${n('response')} issues need a first response`), el('span', 'chip', `${r.issue_queue.length} open issues`));
+  }
+  sm.append(chips); card.append(sm);
+  if (r.stale_since) card.append(el('div', 'empty', `${staleText(r)}. ${r.error}`));
+  else if (r.error) { card.append(el('div', 'empty', 'Collection failed: ' + r.error)); return card; }
+  // Waits in kept data are counted up to when it was collected.
+  if (r.stale_since) collected = new Date(r.stale_since);
+  card.append(el('h3', '', 'Pull requests'), ...prBlocks(r, collected), el('h3', '', 'Issues'), ...issueBlocks(r, collected));
+  return card;
+}
+
 function renderQueue() {
   const root = $('#queue'); root.replaceChildren();
   const collected = new Date(data.collected_at);
   const repos = data.repos.filter(r => r.mine);
   if (!repos.length) { root.append(el('div', 'card empty', 'No repos are marked as mine in config/repos.yaml.')); return; }
-  for (const r of repos) {
-    const card = el('section', 'card repoq');
-    const h = el('h2'); h.append(link(gh(r, '/pulls'), r.owner + '/' + r.name)); card.append(h);
-    if (!r.queue) {
-      card.append(el('div', 'empty', r.queue_note ? 'Queue unknown: ' + r.queue_note : r.error ? 'Collection failed: ' + r.error : 'No queue in this data yet.'));
-      root.append(card); continue;
-    }
-    const chips = el('div', 'chips');
-    chips.append(el('span', 'chip act', `${r.triage.actionable} need a maintainer`));
-    for (const s of SECTIONS) if (r.triage.sections[s.k]) chips.append(el('span', 'chip', `${s.title} ${r.triage.sections[s.k]}`));
-    card.append(chips);
-    for (const s of SECTIONS) {
-      const items = r.queue.filter(i => i.section === s.k);
-      if (!items.length) continue;
-      const d = el('details'); d.open = !!s.open;
-      const sm = el('summary', '', `${s.title} (${items.length})`); sm.append(el('span', 'sub', s.desc)); d.append(sm);
-      const wrap = el('div', 'scroll'), t = el('table', 'queue'), head = el('tr');
-      [['PR', ''], ['Title', ''], ['Author', ''], ['CI', ''], ['Diff', 'num'], ['Waiting', 'num'], ['Notes', '']].forEach(([l, c]) => head.append(el('th', c, l)));
-      const thead = el('thead'); thead.append(head); const tb = el('tbody');
-      for (const i of items) {
-        const tr = el('tr');
-        const pr = el('td'), u = safeURL(i.url); if (u) pr.append(link(u, '#' + i.number)); else pr.textContent = '#' + i.number;
-        const ci = el('td', 'ci-' + i.ci, i.ci);
-        const days = i.since ? Math.max(0, Math.floor((collected - new Date(i.since)) / 864e5)) : null;
-        const wait = el('td', 'num ' + (days == null ? 'unknown' : ''), days == null ? 'unknown' : days + 'd');
-        const notes = el('td', 'wrap'); (i.notes || []).forEach(n => notes.append(el('span', 'note', n)));
-        tr.append(pr, el('td', 'wrap', i.title), el('td', '', i.author), ci, el('td', 'num', `+${i.additions}/\u2212${i.deletions}`), wait, notes);
-        tb.append(tr);
-      }
-      t.append(thead, tb); wrap.append(t); d.append(wrap); card.append(d);
-    }
-    root.append(card);
+  const bar = el('div', 'queuebar');
+  for (const [label, on] of [['Collapse all', true], ['Expand all', false]]) {
+    const b = el('button', '', label);
+    b.onclick = () => { repos.forEach(r => setCollapsed(r.owner + '/' + r.name, on)); root.querySelectorAll('.repoq').forEach(c => { c.open = !on; }); };
+    bar.append(b);
   }
+  root.append(bar, ...repos.map(r => repoCard(r, collected)));
 }
 
 function showView(v) {
@@ -263,7 +324,7 @@ function render() {
   const tb = $('#t tbody'); tb.replaceChildren();
   for (const r of rows) {
     const tr = document.createElement('tr');
-    if (r.error) { tr.className = 'err'; tr.title = r.error; }
+    if (r.error && !r.stale_since) { tr.className = 'err'; tr.title = r.error; }
     for (const c of cols) {
       const td = document.createElement('td');
       if (c.cell) c.cell(td, r);
