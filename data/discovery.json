@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T12:30:55.221930189Z",
+  "generated_at": "2026-12-21T02:39:16.889160185Z",
   "repos": [
     {
       "owner": "prometheus-community",
@@ -117,7 +117,7 @@
       "fork": false,
       "language": "JavaScript",
       "description": "PromQL - a language grammar for Highlight.js",
-      "pushed_at": "2026-12-17T22:28:06Z",
+      "pushed_at": "2026-12-20T23:41:10Z",
       "included": false,
       "reason": "name does not end in _exporter or -exporter"
     },
@@ -171,7 +171,7 @@
       "fork": false,
       "language": "TypeScript",
       "description": "PromQL support for the Monaco code editor",
-      "pushed_at": "2026-12-17T22:32:54Z",
+      "pushed_at": "2026-12-20T23:41:13Z",
       "included": false,
       "reason": "name does not end in _exporter or -exporter"
     },
@@ -204,7 +204,7 @@
       "fork": false,
       "language": "Go",
       "description": "Shared library to work with Prometheus and Parquet",
-      "pushed_at": "2026-12-17T22:32:31Z",
+      "pushed_at": "2026-12-20T23:41:15Z",
       "included": false,
       "reason": "name does not end in _exporter or -exporter"
     },
@@ -215,7 +215,7 @@
       "fork": false,
       "language": "Go",
       "description": "Prometheus Parquet research workgroup",
-      "pushed_at": "2026-12-17T22:30:40Z",
+      "pushed_at": "2026-12-20T23:41:18Z",
       "included": false,
       "reason": "name does not end in _exporter or -exporter"
     },
@@ -323,7 +323,7 @@
       "fork": false,
       "language": "Go",
       "description": "PromQL language server",
-      "pushed_at": "2026-12-17T22:35:59Z",
+      "pushed_at": "2026-12-20T23:41:20Z",
       "included": false,
       "reason": "name does not end in _exporter or -exporter"
     },
@@ -345,7 +345,7 @@
       "fork": false,
       "language": "Go",
       "description": "Making SLOs with Prometheus manageable, accessible, and easy to use for everyone!",
-      "pushed_at": "2026-12-18T16:46:01Z",
+      "pushed_at": "2026-12-21T02:32:17Z",
       "included": false,
       "reason": "name does not end in _exporter or -exporter"
     },
@@ -378,7 +378,7 @@
       "fork": false,
       "language": "Makefile",
       "description": "Tools and configurations for translating SNMP into Prometheus",
-      "pushed_at": "2026-12-17T20:53:56Z",
+      "pushed_at": "2026-12-20T23:41:22Z",
       "included": false,
       "reason": "name does not end in _exporter or -exporter"
     },
@@ -539,7 +539,7 @@
       "name": "circleci",
       "archived": false,
       "fork": false,
-      "pushed_at": "2026-12-17T22:34:18Z",
+      "pushed_at": "2026-12-20T23:41:35Z",
       "included": false,
       "reason": "name does not end in _exporter or -exporter"
     },
@@ -693,7 +693,7 @@
       "fork": false,
       "language": "HTML",
       "description": "Demo site auto-deployed with Ansible.",
-      "pushed_at": "2026-12-18T07:56:59Z",
+      "pushed_at": "2026-12-20T23:41:38Z",
       "included": false,
       "reason": "name does not end in _exporter or -exporter"
     },
@@ -985,7 +985,7 @@
       "fork": false,
       "language": "Ruby",
       "description": "A Ruby library for reading metrics stored on a Prometheus server",
-      "pushed_at": "2026-12-17T22:34:27Z",
+      "pushed_at": "2026-12-20T23:41:40Z",
       "included": false,
       "reason": "name does not end in _exporter or -exporter"
     },
@@ -1102,7 +1102,7 @@
       "archived": false,
       "fork": false,
       "description": "Track Prometheus talks",
-      "pushed_at": "2026-12-17T22:34:22Z",
+      "pushed_at": "2026-12-20T23:41:42Z",
       "included": false,
       "reason": "name does not end in _exporter or -exporter"
     },
