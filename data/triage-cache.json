@@ -237,6 +237,14 @@
      "unresolved": 0,
      "first_timer": false
     },
+    "1305": {
+     "updated_at": "2026-12-23T01:45:27Z",
+     "waiting_since": "2026-12-23T01:45:27Z",
+     "current_approval": false,
+     "unsigned": false,
+     "unresolved": 0,
+     "first_timer": false
+    },
     "314": {
      "updated_at": "2020-11-24T16:43:35Z",
      "waiting_since": "2020-01-09T14:41:25Z",
@@ -508,8 +516,9 @@
      "first_timer": false
     },
     "1446": {
-     "updated_at": "2026-12-20T03:47:11Z",
-     "last_maintainer": "2026-12-20T03:47:11Z",
+     "updated_at": "2026-12-22T18:08:26Z",
+     "last_maintainer": "2026-12-22T17:49:14Z",
+     "waiting_since": "2026-12-22T17:56:24Z",
      "current_approval": false,
      "unsigned": false,
      "unresolved": 1,
@@ -549,9 +558,9 @@
      "first_timer": false
     },
     "1474": {
-     "updated_at": "2026-12-14T14:46:55Z",
-     "last_maintainer": "2026-12-14T13:40:18Z",
-     "waiting_since": "2026-12-14T14:46:31Z",
+     "updated_at": "2026-12-23T10:15:05Z",
+     "last_maintainer": "2026-12-23T04:16:32Z",
+     "waiting_since": "2026-12-23T09:50:40Z",
      "current_approval": false,
      "unsigned": false,
      "unresolved": 4,
@@ -638,7 +647,7 @@
      "first_timer": false
     },
     "1507": {
-     "updated_at": "2026-12-21T09:10:44Z",
+     "updated_at": "2026-12-23T10:06:36Z",
      "waiting_since": "2026-12-21T08:58:30Z",
      "current_approval": false,
      "unsigned": false,
@@ -646,9 +655,9 @@
      "first_timer": false
     },
     "1508": {
-     "updated_at": "2026-12-21T14:20:54Z",
-     "waiting_since": "2026-12-21T13:56:52Z",
-     "current_approval": false,
+     "updated_at": "2026-12-23T04:28:46Z",
+     "last_maintainer": "2026-12-23T04:28:46Z",
+     "current_approval": true,
      "unsigned": false,
      "unresolved": 0,
      "first_timer": false
@@ -656,6 +665,30 @@
     "1509": {
      "updated_at": "2026-12-22T05:13:50Z",
      "waiting_since": "2026-12-22T05:13:50Z",
+     "current_approval": false,
+     "unsigned": false,
+     "unresolved": 0,
+     "first_timer": false
+    },
+    "1510": {
+     "updated_at": "2026-12-23T01:39:52Z",
+     "waiting_since": "2026-12-22T21:46:50Z",
+     "current_approval": false,
+     "unsigned": false,
+     "unresolved": 0,
+     "first_timer": false
+    },
+    "1512": {
+     "updated_at": "2026-12-23T08:42:59Z",
+     "waiting_since": "2026-12-23T08:42:59Z",
+     "current_approval": false,
+     "unsigned": false,
+     "unresolved": 0,
+     "first_timer": false
+    },
+    "1513": {
+     "updated_at": "2026-12-23T13:43:53Z",
+     "waiting_since": "2026-12-23T13:43:53Z",
      "current_approval": false,
      "unsigned": false,
      "unresolved": 0,
