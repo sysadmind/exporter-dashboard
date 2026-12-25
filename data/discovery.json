@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T14:00:21.315826905Z",
+  "generated_at": "2026-12-25T13:58:16.910199306Z",
   "repos": [
     {
       "owner": "prometheus-community",
@@ -106,7 +106,7 @@
       "fork": false,
       "language": "Mustache",
       "description": "Prometheus community Helm charts",
-      "pushed_at": "2026-12-24T11:38:09Z",
+      "pushed_at": "2026-12-25T12:27:57Z",
       "included": false,
       "reason": "name does not end in _exporter or -exporter"
     },
@@ -150,7 +150,7 @@
       "fork": false,
       "language": "Go",
       "description": "A prometheus exporter which scrapes remote JSON by JSONPath",
-      "pushed_at": "2026-12-23T09:09:32Z",
+      "pushed_at": "2026-12-24T14:19:26Z",
       "included": true,
       "reason": "name ends in exporter"
     },
@@ -311,8 +311,8 @@
       "archived": false,
       "fork": false,
       "language": "Rust",
-      "description": "[EXPERIMENTAL] Prometheus in Rust.",
-      "pushed_at": "2026-12-24T08:12:45Z",
+      "description": "[EXPERIMENTAL] Highly scalable, object-storage based, columnar, distributed Prometheus. CNCF multi vendor metrics database with rich monitoring capabilities: 100% compliant APIs, collection, storage, alerting, recording and querying.",
+      "pushed_at": "2026-12-25T12:36:56Z",
       "included": false,
       "reason": "name does not end in _exporter or -exporter"
     },
@@ -334,7 +334,7 @@
       "fork": false,
       "language": "Rust",
       "description": "A Rust implementation of PromQL",
-      "pushed_at": "2026-12-21T17:04:41Z",
+      "pushed_at": "2026-12-25T13:27:22Z",
       "included": false,
       "reason": "name does not end in _exporter or -exporter"
     },
@@ -345,7 +345,7 @@
       "fork": false,
       "language": "Go",
       "description": "Making SLOs with Prometheus manageable, accessible, and easy to use for everyone!",
-      "pushed_at": "2026-12-24T13:42:22Z",
+      "pushed_at": "2026-12-24T18:39:28Z",
       "included": false,
       "reason": "name does not end in _exporter or -exporter"
     },
@@ -422,7 +422,7 @@
       "fork": false,
       "language": "Rust",
       "description": "[EXPERIMENTAL] Prometheus TSDB in Rust.",
-      "pushed_at": "2026-12-24T13:05:40Z",
+      "pushed_at": "2026-12-24T14:14:27Z",
       "included": false,
       "reason": "name does not end in _exporter or -exporter"
     },
@@ -561,7 +561,7 @@
       "fork": false,
       "language": "Java",
       "description": "Prometheus instrumentation library for JVM applications",
-      "pushed_at": "2026-12-24T06:13:44Z",
+      "pushed_at": "2026-12-25T04:14:07Z",
       "included": false,
       "reason": "name does not end in _exporter or -exporter"
     },
@@ -627,7 +627,7 @@
       "fork": false,
       "language": "Java",
       "description": "Metrics exporter for Amazon AWS CloudWatch",
-      "pushed_at": "2026-12-17T22:36:10Z",
+      "pushed_at": "2026-12-24T21:21:55Z",
       "included": true,
       "reason": "name ends in exporter"
     },
@@ -790,7 +790,7 @@
       "fork": false,
       "language": "Java",
       "description": "A process for collecting metrics using JMX MBeans for Prometheus consumption",
-      "pushed_at": "2026-12-23T15:05:17Z",
+      "pushed_at": "2026-12-24T14:38:50Z",
       "included": true,
       "reason": "name ends in exporter"
     },
@@ -952,7 +952,7 @@
       "fork": false,
       "language": "Go",
       "description": "The Prometheus monitoring system and time series database.",
-      "pushed_at": "2026-12-24T13:51:14Z",
+      "pushed_at": "2026-12-25T12:49:15Z",
       "included": false,
       "reason": "name does not end in _exporter or -exporter"
     },
@@ -1040,7 +1040,7 @@
       "fork": false,
       "language": "Rust",
       "description": "[EXPERIMENTAL] Prometheus and OpenMetrics scraping, service discovery, relabeling, and exposition format decoding in Rust.",
-      "pushed_at": "2026-12-24T08:10:24Z",
+      "pushed_at": "2026-12-25T12:32:42Z",
       "included": false,
       "reason": "name does not end in _exporter or -exporter"
     },

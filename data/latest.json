@@ -1,5 +1,5 @@
 {
-  "collected_at": "2026-12-24T14:00:21.315826905Z",
+  "collected_at": "2026-12-25T13:58:16.910199306Z",
   "failed": 0,
   "repos": [
     {
@@ -9,8 +9,8 @@
       "default_branch": "master",
       "prs": {
         "count": 10,
-        "median_age_days": 372.4,
-        "oldest_age_days": 2074.1,
+        "median_age_days": 373.4,
+        "oldest_age_days": 2075.1,
         "buckets": {
           "30_90": 3,
           "91_365": 1,
@@ -20,8 +20,8 @@
       },
       "draft_prs": {
         "count": 1,
-        "median_age_days": 1041.9,
-        "oldest_age_days": 1041.9,
+        "median_age_days": 1042.9,
+        "oldest_age_days": 1042.9,
         "buckets": {
           "30_90": 0,
           "91_365": 0,
@@ -42,8 +42,8 @@
       },
       "issues": {
         "count": 9,
-        "median_age_days": 1400.2,
-        "oldest_age_days": 3753.9,
+        "median_age_days": 1401.2,
+        "oldest_age_days": 3754.9,
         "buckets": {
           "30_90": 0,
           "91_365": 0,
@@ -68,24 +68,24 @@
       "last_release": {
         "tag": "v0.8.0",
         "published_at": "2024-11-06T15:02:24Z",
-        "age_days": 777.9
+        "age_days": 778.9
       },
       "unreleased": {
         "base_tag": "v0.8.0",
         "base_source": "release",
         "human_commits": 42,
         "bot_commits": 21,
-        "oldest_human_age_days": 777.2,
-        "oldest_bot_age_days": 722.1,
+        "oldest_human_age_days": 778.2,
+        "oldest_bot_age_days": 723.1,
         "lines_added": 492,
         "lines_deleted": 203
       },
       "dependencies": {
         "go_mod_changed_at": "2026-11-30T13:41:06Z",
-        "go_mod_age_days": 24,
+        "go_mod_age_days": 25,
         "go_mod_change_by_bot": true,
         "bot_pr_merged_at": "2026-11-30T13:41:06Z",
-        "bot_pr_merged_age_days": 24
+        "bot_pr_merged_age_days": 25
       }
     },
     {
@@ -95,8 +95,8 @@
       "default_branch": "main",
       "prs": {
         "count": 1,
-        "median_age_days": 36,
-        "oldest_age_days": 36,
+        "median_age_days": 37,
+        "oldest_age_days": 37,
         "buckets": {
           "30_90": 1,
           "91_365": 0,
@@ -117,8 +117,8 @@
       },
       "bot_prs": {
         "count": 1,
-        "median_age_days": 387.9,
-        "oldest_age_days": 387.9,
+        "median_age_days": 388.9,
+        "oldest_age_days": 388.9,
         "buckets": {
           "30_90": 0,
           "91_365": 0,
@@ -131,8 +131,8 @@
       },
       "issues": {
         "count": 3,
-        "median_age_days": 1596,
-        "oldest_age_days": 1917.2,
+        "median_age_days": 1597,
+        "oldest_age_days": 1918.1,
         "buckets": {
           "30_90": 1,
           "91_365": 0,
@@ -157,24 +157,24 @@
       "last_release": {
         "tag": "v0.7.1",
         "published_at": "2026-12-16T05:20:24Z",
-        "age_days": 8.3
+        "age_days": 9.3
       },
       "unreleased": {
         "base_tag": "v0.7.1",
         "base_source": "release",
         "human_commits": 1,
         "bot_commits": 0,
-        "oldest_human_age_days": 7.7,
+        "oldest_human_age_days": 8.7,
         "oldest_bot_age_days": null,
         "lines_added": 4,
         "lines_deleted": 99
       },
       "dependencies": {
         "go_mod_changed_at": "2026-11-23T18:31:21Z",
-        "go_mod_age_days": 30.8,
+        "go_mod_age_days": 31.8,
         "go_mod_change_by_bot": false,
         "bot_pr_merged_at": "2026-10-14T13:17:41Z",
-        "bot_pr_merged_age_days": 71
+        "bot_pr_merged_age_days": 72
       }
     },
     {
@@ -183,11 +183,11 @@
       "mine": true,
       "default_branch": "master",
       "prs": {
-        "count": 54,
-        "median_age_days": 391.7,
-        "oldest_age_days": 2541,
+        "count": 55,
+        "median_age_days": 388.3,
+        "oldest_age_days": 2542,
         "buckets": {
-          "30_90": 6,
+          "30_90": 7,
           "91_365": 10,
           "over_365": 28,
           "under_30": 10
@@ -206,8 +206,8 @@
       },
       "bot_prs": {
         "count": 1,
-        "median_age_days": 6.8,
-        "oldest_age_days": 6.8,
+        "median_age_days": 7.8,
+        "oldest_age_days": 7.8,
         "buckets": {
           "30_90": 0,
           "91_365": 0,
@@ -220,8 +220,8 @@
       },
       "issues": {
         "count": 176,
-        "median_age_days": 1788.1,
-        "oldest_age_days": 3087.2,
+        "median_age_days": 1789.1,
+        "oldest_age_days": 3088.2,
         "buckets": {
           "30_90": 1,
           "91_365": 7,
@@ -231,7 +231,7 @@
       },
       "triage": {
         "sections": {
-          "approve": 8,
+          "approve": 9,
           "author": 0,
           "bot": 1,
           "ci": 2,
@@ -241,7 +241,7 @@
           "rebase": 34,
           "review": 9
         },
-        "actionable": 18
+        "actionable": 19
       },
       "queue": [
         {
@@ -492,6 +492,20 @@
           "additions": 4,
           "deletions": 4,
           "since": "2026-12-23T01:45:27Z",
+          "notes": [
+            "no maintainer response"
+          ]
+        },
+        {
+          "number": 1306,
+          "title": "fix(probe): do not exit when a TLS file cannot be loaded",
+          "url": "https://github.com/prometheus-community/elasticsearch_exporter/pull/1306",
+          "author": "Neaj-Morshad-101",
+          "section": "approve",
+          "ci": "held",
+          "additions": 56,
+          "deletions": 9,
+          "since": "2026-12-24T14:01:49Z",
           "notes": [
             "no maintainer response"
           ]
@@ -3281,24 +3295,24 @@
       "last_release": {
         "tag": "v1.11.0",
         "published_at": "2026-07-13T01:55:56Z",
-        "age_days": 164.5
+        "age_days": 165.5
       },
       "unreleased": {
         "base_tag": "v1.11.0",
         "base_source": "release",
         "human_commits": 47,
         "bot_commits": 22,
-        "oldest_human_age_days": 201.9,
-        "oldest_bot_age_days": 152.2,
+        "oldest_human_age_days": 202.9,
+        "oldest_bot_age_days": 153.2,
         "lines_added": 2931,
         "lines_deleted": 1280
       },
       "dependencies": {
         "go_mod_changed_at": "2026-12-21T02:39:57Z",
-        "go_mod_age_days": 3.5,
+        "go_mod_age_days": 4.5,
         "go_mod_change_by_bot": true,
         "bot_pr_merged_at": "2026-12-21T02:39:57Z",
-        "bot_pr_merged_age_days": 3.5
+        "bot_pr_merged_age_days": 4.5
       }
     },
     {
@@ -3308,8 +3322,8 @@
       "default_branch": "main",
       "prs": {
         "count": 13,
-        "median_age_days": 109,
-        "oldest_age_days": 1609.2,
+        "median_age_days": 110,
+        "oldest_age_days": 1610.2,
         "buckets": {
           "30_90": 3,
           "91_365": 4,
@@ -3330,8 +3344,8 @@
       },
       "bot_prs": {
         "count": 1,
-        "median_age_days": 22.9,
-        "oldest_age_days": 22.9,
+        "median_age_days": 23.9,
+        "oldest_age_days": 23.9,
         "buckets": {
           "30_90": 0,
           "91_365": 0,
@@ -3344,8 +3358,8 @@
       },
       "issues": {
         "count": 44,
-        "median_age_days": 1243.2,
-        "oldest_age_days": 2263.2,
+        "median_age_days": 1244.2,
+        "oldest_age_days": 2264.2,
         "buckets": {
           "30_90": 0,
           "91_365": 3,
@@ -3370,24 +3384,24 @@
       "last_release": {
         "tag": "v1.25.0",
         "published_at": "2026-03-15T17:41:20Z",
-        "age_days": 283.8
+        "age_days": 284.8
       },
       "unreleased": {
         "base_tag": "v1.25.0",
         "base_source": "release",
         "human_commits": 38,
         "bot_commits": 15,
-        "oldest_human_age_days": 272.7,
-        "oldest_bot_age_days": 251.2,
+        "oldest_human_age_days": 273.7,
+        "oldest_bot_age_days": 252.2,
         "lines_added": 934,
         "lines_deleted": 513
       },
       "dependencies": {
         "go_mod_changed_at": "2026-10-15T08:17:56Z",
-        "go_mod_age_days": 70.2,
+        "go_mod_age_days": 71.2,
         "go_mod_change_by_bot": true,
         "bot_pr_merged_at": "2026-10-15T08:17:57Z",
-        "bot_pr_merged_age_days": 70.2
+        "bot_pr_merged_age_days": 71.2
       }
     },
     {
@@ -3397,8 +3411,8 @@
       "default_branch": "master",
       "prs": {
         "count": 10,
-        "median_age_days": 87.8,
-        "oldest_age_days": 747.8,
+        "median_age_days": 88.8,
+        "oldest_age_days": 748.8,
         "buckets": {
           "30_90": 3,
           "91_365": 4,
@@ -3408,8 +3422,8 @@
       },
       "draft_prs": {
         "count": 1,
-        "median_age_days": 745.1,
-        "oldest_age_days": 745.1,
+        "median_age_days": 746.1,
+        "oldest_age_days": 746.1,
         "buckets": {
           "30_90": 0,
           "91_365": 0,
@@ -3430,8 +3444,8 @@
       },
       "issues": {
         "count": 40,
-        "median_age_days": 659.1,
-        "oldest_age_days": 3108.9,
+        "median_age_days": 660.1,
+        "oldest_age_days": 3109.9,
         "buckets": {
           "30_90": 0,
           "91_365": 4,
@@ -3456,24 +3470,24 @@
       "last_release": {
         "tag": "v1.11.1",
         "published_at": "2026-12-16T08:39:09Z",
-        "age_days": 8.2
+        "age_days": 9.2
       },
       "unreleased": {
         "base_tag": "v1.11.1",
         "base_source": "release",
         "human_commits": 1,
         "bot_commits": 0,
-        "oldest_human_age_days": 7.1,
+        "oldest_human_age_days": 8.1,
         "oldest_bot_age_days": null,
         "lines_added": 4,
         "lines_deleted": 99
       },
       "dependencies": {
         "go_mod_changed_at": "2026-12-02T15:45:57Z",
-        "go_mod_age_days": 21.9,
+        "go_mod_age_days": 22.9,
         "go_mod_change_by_bot": false,
         "bot_pr_merged_at": "2026-12-02T15:31:33Z",
-        "bot_pr_merged_age_days": 21.9
+        "bot_pr_merged_age_days": 22.9
       }
     },
     {
@@ -3483,8 +3497,8 @@
       "default_branch": "master",
       "prs": {
         "count": 25,
-        "median_age_days": 271,
-        "oldest_age_days": 1861.9,
+        "median_age_days": 272,
+        "oldest_age_days": 1862.9,
         "buckets": {
           "30_90": 2,
           "91_365": 8,
@@ -3504,23 +3518,20 @@
         }
       },
       "bot_prs": {
-        "count": 1,
-        "median_age_days": 23.3,
-        "oldest_age_days": 23.3,
+        "count": 0,
+        "median_age_days": null,
+        "oldest_age_days": null,
         "buckets": {
           "30_90": 0,
           "91_365": 0,
           "over_365": 0,
-          "under_30": 1
+          "under_30": 0
         }
-      },
-      "bot_authors": {
-        "dependabot": 1
       },
       "issues": {
         "count": 104,
-        "median_age_days": 1281.2,
-        "oldest_age_days": 3411.4,
+        "median_age_days": 1282.2,
+        "oldest_age_days": 3412.4,
         "buckets": {
           "30_90": 0,
           "91_365": 3,
@@ -3530,39 +3541,39 @@
       },
       "triage": {
         "sections": {
-          "approve": 6,
+          "approve": 5,
           "author": 0,
-          "bot": 1,
-          "ci": 5,
+          "bot": 0,
+          "ci": 6,
           "draft": 0,
           "merge": 0,
           "quick": 4,
-          "rebase": 6,
-          "review": 4
+          "rebase": 8,
+          "review": 2
         },
-        "actionable": 14
+        "actionable": 11
       },
       "last_release": {
         "tag": "v0.8.0",
         "published_at": "2026-08-13T11:58:42Z",
-        "age_days": 133
+        "age_days": 134
       },
       "unreleased": {
         "base_tag": "v0.8.0",
         "base_source": "release",
         "human_commits": 10,
-        "bot_commits": 10,
-        "oldest_human_age_days": 121.6,
-        "oldest_bot_age_days": 121.6,
-        "lines_added": 95,
-        "lines_deleted": 85
+        "bot_commits": 11,
+        "oldest_human_age_days": 122.6,
+        "oldest_bot_age_days": 122.6,
+        "lines_added": 107,
+        "lines_deleted": 94
       },
       "dependencies": {
-        "go_mod_changed_at": "2026-12-23T09:07:24Z",
-        "go_mod_age_days": 1.2,
+        "go_mod_changed_at": "2026-12-24T14:19:23Z",
+        "go_mod_age_days": 1,
         "go_mod_change_by_bot": true,
-        "bot_pr_merged_at": "2026-12-23T09:07:25Z",
-        "bot_pr_merged_age_days": 1.2
+        "bot_pr_merged_at": "2026-12-24T14:19:23Z",
+        "bot_pr_merged_age_days": 1
       }
     },
     {
@@ -3572,8 +3583,8 @@
       "default_branch": "master",
       "prs": {
         "count": 10,
-        "median_age_days": 69.7,
-        "oldest_age_days": 796.6,
+        "median_age_days": 70.7,
+        "oldest_age_days": 797.6,
         "buckets": {
           "30_90": 2,
           "91_365": 0,
@@ -3583,8 +3594,8 @@
       },
       "draft_prs": {
         "count": 1,
-        "median_age_days": 650.7,
-        "oldest_age_days": 650.7,
+        "median_age_days": 651.7,
+        "oldest_age_days": 651.7,
         "buckets": {
           "30_90": 0,
           "91_365": 0,
@@ -3594,8 +3605,8 @@
       },
       "bot_prs": {
         "count": 2,
-        "median_age_days": 45.3,
-        "oldest_age_days": 83.9,
+        "median_age_days": 46.3,
+        "oldest_age_days": 84.9,
         "buckets": {
           "30_90": 1,
           "91_365": 0,
@@ -3608,8 +3619,8 @@
       },
       "issues": {
         "count": 12,
-        "median_age_days": 738,
-        "oldest_age_days": 2161.7,
+        "median_age_days": 739,
+        "oldest_age_days": 2162.7,
         "buckets": {
           "30_90": 0,
           "91_365": 1,
@@ -3634,24 +3645,24 @@
       "last_release": {
         "tag": "v0.12.1",
         "published_at": "2026-06-26T12:35:13Z",
-        "age_days": 181
+        "age_days": 182
       },
       "unreleased": {
         "base_tag": "v0.12.1",
         "base_source": "release",
         "human_commits": 14,
         "bot_commits": 7,
-        "oldest_human_age_days": 174.2,
-        "oldest_bot_age_days": 128.2,
+        "oldest_human_age_days": 175.2,
+        "oldest_bot_age_days": 129.2,
         "lines_added": 235,
         "lines_deleted": 150
       },
       "dependencies": {
         "go_mod_changed_at": "2026-10-14T13:57:30Z",
-        "go_mod_age_days": 71,
+        "go_mod_age_days": 72,
         "go_mod_change_by_bot": true,
         "bot_pr_merged_at": "2026-10-14T13:57:31Z",
-        "bot_pr_merged_age_days": 71
+        "bot_pr_merged_age_days": 72
       }
     },
     {
@@ -3660,20 +3671,20 @@
       "mine": true,
       "default_branch": "master",
       "prs": {
-        "count": 29,
-        "median_age_days": 22.4,
-        "oldest_age_days": 554.2,
+        "count": 32,
+        "median_age_days": 20.8,
+        "oldest_age_days": 555.2,
         "buckets": {
-          "30_90": 8,
-          "91_365": 3,
+          "30_90": 7,
+          "91_365": 4,
           "over_365": 2,
-          "under_30": 16
+          "under_30": 19
         }
       },
       "draft_prs": {
         "count": 3,
-        "median_age_days": 36.8,
-        "oldest_age_days": 130.7,
+        "median_age_days": 37.8,
+        "oldest_age_days": 131.7,
         "buckets": {
           "30_90": 1,
           "91_365": 1,
@@ -3683,8 +3694,8 @@
       },
       "bot_prs": {
         "count": 1,
-        "median_age_days": 22.8,
-        "oldest_age_days": 22.8,
+        "median_age_days": 23.8,
+        "oldest_age_days": 23.8,
         "buckets": {
           "30_90": 0,
           "91_365": 0,
@@ -3697,8 +3708,8 @@
       },
       "issues": {
         "count": 132,
-        "median_age_days": 905.1,
-        "oldest_age_days": 2562.2,
+        "median_age_days": 906.1,
+        "oldest_age_days": 2563.2,
         "buckets": {
           "30_90": 12,
           "91_365": 13,
@@ -3708,7 +3719,7 @@
       },
       "triage": {
         "sections": {
-          "approve": 16,
+          "approve": 19,
           "author": 2,
           "bot": 1,
           "ci": 0,
@@ -3718,7 +3729,7 @@
           "rebase": 7,
           "review": 3
         },
-        "actionable": 20
+        "actionable": 23
       },
       "queue": [
         {
@@ -3990,8 +4001,7 @@
           "deletions": 16,
           "since": "2026-12-23T13:43:53Z",
           "notes": [
-            "no maintainer response",
-            "1 unresolved thread"
+            "no maintainer response"
           ]
         },
         {
@@ -4004,6 +4014,48 @@
           "additions": 197,
           "deletions": 531,
           "since": "2026-12-23T20:09:19Z",
+          "notes": [
+            "no maintainer response"
+          ]
+        },
+        {
+          "number": 1519,
+          "title": "postgres_mixin: make the PostgresTablesNotVaccumed alert fire",
+          "url": "https://github.com/prometheus-community/postgres_exporter/pull/1519",
+          "author": "kpdagrt22",
+          "section": "approve",
+          "ci": "held",
+          "additions": 16,
+          "deletions": 4,
+          "since": "2026-12-24T18:37:01Z",
+          "notes": [
+            "no maintainer response"
+          ]
+        },
+        {
+          "number": 1520,
+          "title": "docs: list three missing flags in the README",
+          "url": "https://github.com/prometheus-community/postgres_exporter/pull/1520",
+          "author": "Marmitt",
+          "section": "approve",
+          "ci": "held",
+          "additions": 9,
+          "deletions": 0,
+          "since": "2026-12-24T20:00:24Z",
+          "notes": [
+            "no maintainer response"
+          ]
+        },
+        {
+          "number": 1521,
+          "title": "postgres_mixin: apply postgresExporterSelector to eight more alerts",
+          "url": "https://github.com/prometheus-community/postgres_exporter/pull/1521",
+          "author": "monkcodesgit",
+          "section": "approve",
+          "ci": "held",
+          "additions": 18,
+          "deletions": 14,
+          "since": "2026-12-25T08:56:03Z",
           "notes": [
             "no maintainer response"
           ]
@@ -5838,24 +5890,24 @@
       "last_release": {
         "tag": "v0.21.1",
         "published_at": "2026-11-18T17:57:56Z",
-        "age_days": 35.8
+        "age_days": 36.8
       },
       "unreleased": {
         "base_tag": "v0.21.1",
         "base_source": "release",
         "human_commits": 26,
         "bot_commits": 0,
-        "oldest_human_age_days": 23.4,
+        "oldest_human_age_days": 24.4,
         "oldest_bot_age_days": null,
         "lines_added": 4394,
         "lines_deleted": 522
       },
       "dependencies": {
         "go_mod_changed_at": "2026-11-18T16:44:53Z",
-        "go_mod_age_days": 35.9,
+        "go_mod_age_days": 36.9,
         "go_mod_change_by_bot": false,
         "bot_pr_merged_at": "2026-10-14T14:20:50Z",
-        "bot_pr_merged_age_days": 71
+        "bot_pr_merged_age_days": 72
       }
     },
     {
@@ -5865,8 +5917,8 @@
       "default_branch": "master",
       "prs": {
         "count": 31,
-        "median_age_days": 70.4,
-        "oldest_age_days": 1128.5,
+        "median_age_days": 71.4,
+        "oldest_age_days": 1129.5,
         "buckets": {
           "30_90": 12,
           "91_365": 5,
@@ -5887,8 +5939,8 @@
       },
       "bot_prs": {
         "count": 2,
-        "median_age_days": 15.4,
-        "oldest_age_days": 22.9,
+        "median_age_days": 16.4,
+        "oldest_age_days": 23.9,
         "buckets": {
           "30_90": 0,
           "91_365": 0,
@@ -5901,8 +5953,8 @@
       },
       "issues": {
         "count": 62,
-        "median_age_days": 768.9,
-        "oldest_age_days": 2389.9,
+        "median_age_days": 769.9,
+        "oldest_age_days": 2390.9,
         "buckets": {
           "30_90": 5,
           "91_365": 9,
@@ -5927,24 +5979,24 @@
       "last_release": {
         "tag": "v0.15.0",
         "published_at": "2026-10-07T07:53:26Z",
-        "age_days": 78.2
+        "age_days": 79.2
       },
       "unreleased": {
         "base_tag": "v0.15.0",
         "base_source": "release",
         "human_commits": 6,
         "bot_commits": 3,
-        "oldest_human_age_days": 75.3,
-        "oldest_bot_age_days": 71,
+        "oldest_human_age_days": 76.3,
+        "oldest_bot_age_days": 72,
         "lines_added": 46,
         "lines_deleted": 44
       },
       "dependencies": {
         "go_mod_changed_at": "2026-10-14T14:33:57Z",
-        "go_mod_age_days": 71,
+        "go_mod_age_days": 72,
         "go_mod_change_by_bot": true,
         "bot_pr_merged_at": "2026-10-14T14:33:57Z",
-        "bot_pr_merged_age_days": 71
+        "bot_pr_merged_age_days": 72
       }
     },
     {
@@ -5954,8 +6006,8 @@
       "default_branch": "master",
       "prs": {
         "count": 13,
-        "median_age_days": 198.7,
-        "oldest_age_days": 2478.9,
+        "median_age_days": 199.7,
+        "oldest_age_days": 2479.9,
         "buckets": {
           "30_90": 4,
           "91_365": 2,
@@ -5965,8 +6017,8 @@
       },
       "draft_prs": {
         "count": 2,
-        "median_age_days": 1040.3,
-        "oldest_age_days": 1418.9,
+        "median_age_days": 1041.3,
+        "oldest_age_days": 1419.9,
         "buckets": {
           "30_90": 0,
           "91_365": 0,
@@ -5976,8 +6028,8 @@
       },
       "bot_prs": {
         "count": 2,
-        "median_age_days": 7.1,
-        "oldest_age_days": 7.1,
+        "median_age_days": 8.1,
+        "oldest_age_days": 8.1,
         "buckets": {
           "30_90": 0,
           "91_365": 0,
@@ -5990,8 +6042,8 @@
       },
       "issues": {
         "count": 76,
-        "median_age_days": 1528.6,
-        "oldest_age_days": 3490.8,
+        "median_age_days": 1529.6,
+        "oldest_age_days": 3491.8,
         "buckets": {
           "30_90": 2,
           "91_365": 2,
@@ -6016,24 +6068,24 @@
       "last_release": {
         "tag": "v0.20.0",
         "published_at": "2026-12-02T12:49:06Z",
-        "age_days": 22
+        "age_days": 23
       },
       "unreleased": {
         "base_tag": "v0.20.0",
         "base_source": "release",
         "human_commits": 3,
         "bot_commits": 0,
-        "oldest_human_age_days": 17.7,
+        "oldest_human_age_days": 18.7,
         "oldest_bot_age_days": null,
         "lines_added": 8,
         "lines_deleted": 96
       },
       "dependencies": {
         "go_mod_changed_at": "2026-12-01T21:48:12Z",
-        "go_mod_age_days": 22.7,
+        "go_mod_age_days": 23.7,
         "go_mod_change_by_bot": true,
         "bot_pr_merged_at": "2026-12-01T21:48:12Z",
-        "bot_pr_merged_age_days": 22.7
+        "bot_pr_merged_age_days": 23.7
       }
     },
     {
@@ -6043,8 +6095,8 @@
       "default_branch": "main",
       "prs": {
         "count": 21,
-        "median_age_days": 133.8,
-        "oldest_age_days": 1435.9,
+        "median_age_days": 134.8,
+        "oldest_age_days": 1436.9,
         "buckets": {
           "30_90": 6,
           "91_365": 7,
@@ -6054,8 +6106,8 @@
       },
       "draft_prs": {
         "count": 1,
-        "median_age_days": 388.6,
-        "oldest_age_days": 388.6,
+        "median_age_days": 389.6,
+        "oldest_age_days": 389.6,
         "buckets": {
           "30_90": 0,
           "91_365": 0,
@@ -6065,8 +6117,8 @@
       },
       "bot_prs": {
         "count": 3,
-        "median_age_days": 22.9,
-        "oldest_age_days": 56.9,
+        "median_age_days": 23.9,
+        "oldest_age_days": 57.8,
         "buckets": {
           "30_90": 1,
           "91_365": 0,
@@ -6079,8 +6131,8 @@
       },
       "issues": {
         "count": 29,
-        "median_age_days": 1136.6,
-        "oldest_age_days": 2832.8,
+        "median_age_days": 1137.6,
+        "oldest_age_days": 2833.8,
         "buckets": {
           "30_90": 2,
           "91_365": 3,
@@ -6105,24 +6157,24 @@
       "last_release": {
         "tag": "v0.7.0",
         "published_at": "2025-03-14T09:49:09Z",
-        "age_days": 650.1
+        "age_days": 651.1
       },
       "unreleased": {
         "base_tag": "v0.7.0",
         "base_source": "release",
         "human_commits": 29,
         "bot_commits": 15,
-        "oldest_human_age_days": 400.7,
-        "oldest_bot_age_days": 399.8,
+        "oldest_human_age_days": 401.7,
+        "oldest_bot_age_days": 400.8,
         "lines_added": 613,
         "lines_deleted": 188
       },
       "dependencies": {
         "go_mod_changed_at": "2026-10-15T08:30:03Z",
-        "go_mod_age_days": 70.2,
+        "go_mod_age_days": 71.2,
         "go_mod_change_by_bot": true,
         "bot_pr_merged_at": "2026-10-15T08:30:32Z",
-        "bot_pr_merged_age_days": 70.2
+        "bot_pr_merged_age_days": 71.2
       }
     },
     {
@@ -6132,8 +6184,8 @@
       "default_branch": "main",
       "prs": {
         "count": 1,
-        "median_age_days": 28.1,
-        "oldest_age_days": 28.1,
+        "median_age_days": 29.1,
+        "oldest_age_days": 29.1,
         "buckets": {
           "30_90": 0,
           "91_365": 0,
@@ -6143,8 +6195,8 @@
       },
       "draft_prs": {
         "count": 2,
-        "median_age_days": 4.9,
-        "oldest_age_days": 8.7,
+        "median_age_days": 5.9,
+        "oldest_age_days": 9.7,
         "buckets": {
           "30_90": 0,
           "91_365": 0,
@@ -6165,8 +6217,8 @@
       },
       "issues": {
         "count": 2,
-        "median_age_days": 337,
-        "oldest_age_days": 650.3,
+        "median_age_days": 337.9,
+        "oldest_age_days": 651.3,
         "buckets": {
           "30_90": 0,
           "91_365": 0,
@@ -6191,24 +6243,24 @@
       "last_release": {
         "tag": "v0.32.2",
         "published_at": "2026-12-01T15:39:46Z",
-        "age_days": 22.9
+        "age_days": 23.9
       },
       "unreleased": {
         "base_tag": "v0.32.2",
         "base_source": "release",
         "human_commits": 18,
         "bot_commits": 10,
-        "oldest_human_age_days": 23.6,
-        "oldest_bot_age_days": 11.9,
+        "oldest_human_age_days": 24.6,
+        "oldest_bot_age_days": 12.9,
         "lines_added": 6050,
         "lines_deleted": 323
       },
       "dependencies": {
         "go_mod_changed_at": "2026-12-19T07:04:25Z",
-        "go_mod_age_days": 5.3,
+        "go_mod_age_days": 6.3,
         "go_mod_change_by_bot": true,
         "bot_pr_merged_at": "2026-12-19T07:04:26Z",
-        "bot_pr_merged_age_days": 5.3
+        "bot_pr_merged_age_days": 6.3
       }
     },
     {
@@ -6217,20 +6269,20 @@
       "mine": false,
       "default_branch": "master",
       "prs": {
-        "count": 43,
-        "median_age_days": 145.7,
-        "oldest_age_days": 1291.7,
+        "count": 44,
+        "median_age_days": 142.1,
+        "oldest_age_days": 1292.7,
         "buckets": {
           "30_90": 13,
           "91_365": 15,
           "over_365": 11,
-          "under_30": 4
+          "under_30": 5
         }
       },
       "draft_prs": {
         "count": 6,
-        "median_age_days": 435,
-        "oldest_age_days": 822.7,
+        "median_age_days": 436,
+        "oldest_age_days": 823.7,
         "buckets": {
           "30_90": 1,
           "91_365": 1,
@@ -6240,8 +6292,8 @@
       },
       "bot_prs": {
         "count": 2,
-        "median_age_days": 46.2,
-        "oldest_age_days": 85.3,
+        "median_age_days": 47.2,
+        "oldest_age_days": 86.3,
         "buckets": {
           "30_90": 1,
           "91_365": 0,
@@ -6254,8 +6306,8 @@
       },
       "issues": {
         "count": 257,
-        "median_age_days": 1270.3,
-        "oldest_age_days": 2822.7,
+        "median_age_days": 1271.3,
+        "oldest_age_days": 2823.7,
         "buckets": {
           "30_90": 7,
           "91_365": 13,
@@ -6265,39 +6317,39 @@
       },
       "triage": {
         "sections": {
-          "approve": 6,
+          "approve": 7,
           "author": 1,
           "bot": 2,
-          "ci": 9,
+          "ci": 10,
           "draft": 6,
           "merge": 0,
           "quick": 6,
           "rebase": 14,
-          "review": 7
+          "review": 6
         },
         "actionable": 19
       },
       "last_release": {
         "tag": "v0.69.0",
         "published_at": "2026-12-07T14:32:34Z",
-        "age_days": 16.9
+        "age_days": 17.9
       },
       "unreleased": {
         "base_tag": "v0.69.0",
         "base_source": "release",
         "human_commits": 2,
         "bot_commits": 0,
-        "oldest_human_age_days": 15.1,
+        "oldest_human_age_days": 16.1,
         "oldest_bot_age_days": null,
         "lines_added": 4,
         "lines_deleted": 99
       },
       "dependencies": {
         "go_mod_changed_at": "2026-12-07T10:41:28Z",
-        "go_mod_age_days": 17.1,
+        "go_mod_age_days": 18.1,
         "go_mod_change_by_bot": true,
         "bot_pr_merged_at": "2026-12-07T10:41:28Z",
-        "bot_pr_merged_age_days": 17.1
+        "bot_pr_merged_age_days": 18.1
       }
     },
     {
@@ -6307,19 +6359,19 @@
       "default_branch": "master",
       "prs": {
         "count": 70,
-        "median_age_days": 115.2,
-        "oldest_age_days": 1645.3,
+        "median_age_days": 116.2,
+        "oldest_age_days": 1646.3,
         "buckets": {
-          "30_90": 17,
-          "91_365": 22,
+          "30_90": 16,
+          "91_365": 23,
           "over_365": 16,
           "under_30": 15
         }
       },
       "draft_prs": {
         "count": 3,
-        "median_age_days": 27.9,
-        "oldest_age_days": 559,
+        "median_age_days": 28.9,
+        "oldest_age_days": 560,
         "buckets": {
           "30_90": 0,
           "91_365": 0,
@@ -6329,8 +6381,8 @@
       },
       "bot_prs": {
         "count": 2,
-        "median_age_days": 15.8,
-        "oldest_age_days": 16.9,
+        "median_age_days": 16.8,
+        "oldest_age_days": 17.9,
         "buckets": {
           "30_90": 0,
           "91_365": 0,
@@ -6343,13 +6395,13 @@
       },
       "issues": {
         "count": 58,
-        "median_age_days": 960.3,
-        "oldest_age_days": 3041,
+        "median_age_days": 961.3,
+        "oldest_age_days": 3042,
         "buckets": {
-          "30_90": 5,
+          "30_90": 6,
           "91_365": 7,
           "over_365": 42,
-          "under_30": 4
+          "under_30": 3
         }
       },
       "triage": {
@@ -6369,24 +6421,24 @@
       "last_release": {
         "tag": "v0.30.0",
         "published_at": "2026-12-05T20:44:12Z",
-        "age_days": 18.7
+        "age_days": 19.7
       },
       "unreleased": {
         "base_tag": "v0.30.0",
         "base_source": "release",
         "human_commits": 8,
         "bot_commits": 4,
-        "oldest_human_age_days": 18.2,
-        "oldest_bot_age_days": 17.1,
+        "oldest_human_age_days": 19.2,
+        "oldest_bot_age_days": 18.1,
         "lines_added": 1682,
         "lines_deleted": 125
       },
       "dependencies": {
         "go_mod_changed_at": "2026-12-22T14:27:59Z",
-        "go_mod_age_days": 2,
+        "go_mod_age_days": 3,
         "go_mod_change_by_bot": true,
         "bot_pr_merged_at": "2026-12-22T14:28:00Z",
-        "bot_pr_merged_age_days": 2
+        "bot_pr_merged_age_days": 3
       }
     },
     {
@@ -6396,8 +6448,8 @@
       "default_branch": "master",
       "prs": {
         "count": 12,
-        "median_age_days": 148.9,
-        "oldest_age_days": 1105.7,
+        "median_age_days": 149.8,
+        "oldest_age_days": 1106.7,
         "buckets": {
           "30_90": 6,
           "91_365": 1,
@@ -6418,8 +6470,8 @@
       },
       "bot_prs": {
         "count": 15,
-        "median_age_days": 22.7,
-        "oldest_age_days": 69.7,
+        "median_age_days": 23.7,
+        "oldest_age_days": 70.7,
         "buckets": {
           "30_90": 6,
           "91_365": 0,
@@ -6432,8 +6484,8 @@
       },
       "issues": {
         "count": 47,
-        "median_age_days": 1211.9,
-        "oldest_age_days": 3128.2,
+        "median_age_days": 1212.9,
+        "oldest_age_days": 3129.2,
         "buckets": {
           "30_90": 1,
           "91_365": 0,
@@ -6458,15 +6510,15 @@
       "last_release": {
         "tag": "v0.18.0",
         "published_at": "2026-07-01T19:06:53Z",
-        "age_days": 175.7
+        "age_days": 176.7
       },
       "unreleased": {
         "base_tag": "v0.18.0",
         "base_source": "release",
         "human_commits": 17,
         "bot_commits": 37,
-        "oldest_human_age_days": 175.9,
-        "oldest_bot_age_days": 175.5,
+        "oldest_human_age_days": 176.9,
+        "oldest_bot_age_days": 176.5,
         "lines_added": 523,
         "lines_deleted": 34
       },
@@ -6475,7 +6527,7 @@
         "go_mod_age_days": null,
         "go_mod_change_by_bot": false,
         "bot_pr_merged_at": "2026-10-09T02:37:31Z",
-        "bot_pr_merged_age_days": 76.5
+        "bot_pr_merged_age_days": 77.5
       },
       "dependencies_note": "no commits touch go.mod"
     },
@@ -6486,8 +6538,8 @@
       "default_branch": "master",
       "prs": {
         "count": 5,
-        "median_age_days": 231,
-        "oldest_age_days": 2735.9,
+        "median_age_days": 232,
+        "oldest_age_days": 2736.9,
         "buckets": {
           "30_90": 1,
           "91_365": 2,
@@ -6508,8 +6560,8 @@
       },
       "bot_prs": {
         "count": 3,
-        "median_age_days": 114.1,
-        "oldest_age_days": 156.4,
+        "median_age_days": 115.1,
+        "oldest_age_days": 157.4,
         "buckets": {
           "30_90": 0,
           "91_365": 2,
@@ -6522,8 +6574,8 @@
       },
       "issues": {
         "count": 17,
-        "median_age_days": 2627,
-        "oldest_age_days": 4103.6,
+        "median_age_days": 2628,
+        "oldest_age_days": 4104.6,
         "buckets": {
           "30_90": 0,
           "91_365": 1,
@@ -6548,24 +6600,24 @@
       "last_release": {
         "tag": "v0.7.1",
         "published_at": "2026-03-05T22:49:20Z",
-        "age_days": 293.6
+        "age_days": 294.6
       },
       "unreleased": {
         "base_tag": "v0.7.1",
         "base_source": "release",
         "human_commits": 27,
         "bot_commits": 9,
-        "oldest_human_age_days": 293.6,
-        "oldest_bot_age_days": 294.1,
+        "oldest_human_age_days": 294.6,
+        "oldest_bot_age_days": 295.1,
         "lines_added": 231,
         "lines_deleted": 231
       },
       "dependencies": {
         "go_mod_changed_at": "2026-10-14T13:05:50Z",
-        "go_mod_age_days": 71,
+        "go_mod_age_days": 72,
         "go_mod_change_by_bot": true,
         "bot_pr_merged_at": "2026-10-14T13:05:50Z",
-        "bot_pr_merged_age_days": 71
+        "bot_pr_merged_age_days": 72
       }
     },
     {
@@ -6575,8 +6627,8 @@
       "default_branch": "master",
       "prs": {
         "count": 11,
-        "median_age_days": 75.7,
-        "oldest_age_days": 2235.2,
+        "median_age_days": 76.7,
+        "oldest_age_days": 2236.2,
         "buckets": {
           "30_90": 6,
           "91_365": 0,
@@ -6597,8 +6649,8 @@
       },
       "bot_prs": {
         "count": 2,
-        "median_age_days": 15.2,
-        "oldest_age_days": 23.2,
+        "median_age_days": 16.2,
+        "oldest_age_days": 24.2,
         "buckets": {
           "30_90": 0,
           "91_365": 0,
@@ -6611,8 +6663,8 @@
       },
       "issues": {
         "count": 30,
-        "median_age_days": 2244.1,
-        "oldest_age_days": 3592.5,
+        "median_age_days": 2245.1,
+        "oldest_age_days": 3593.5,
         "buckets": {
           "30_90": 0,
           "91_365": 0,
@@ -6637,24 +6689,24 @@
       "last_release": {
         "tag": "v0.13.0",
         "published_at": "2024-11-06T15:02:42Z",
-        "age_days": 777.9
+        "age_days": 778.9
       },
       "unreleased": {
         "base_tag": "v0.13.0",
         "base_source": "release",
         "human_commits": 31,
         "bot_commits": 25,
-        "oldest_human_age_days": 722.2,
-        "oldest_bot_age_days": 722.2,
+        "oldest_human_age_days": 723.2,
+        "oldest_bot_age_days": 723.2,
         "lines_added": 575,
         "lines_deleted": 231
       },
       "dependencies": {
         "go_mod_changed_at": "2026-10-15T11:14:51Z",
-        "go_mod_age_days": 70.1,
+        "go_mod_age_days": 71.1,
         "go_mod_change_by_bot": true,
         "bot_pr_merged_at": "2026-10-15T11:14:51Z",
-        "bot_pr_merged_age_days": 70.1
+        "bot_pr_merged_age_days": 71.1
       }
     },
     {
@@ -6664,8 +6716,8 @@
       "default_branch": "master",
       "prs": {
         "count": 13,
-        "median_age_days": 75.6,
-        "oldest_age_days": 161.4,
+        "median_age_days": 76.6,
+        "oldest_age_days": 162.4,
         "buckets": {
           "30_90": 5,
           "91_365": 4,
@@ -6686,8 +6738,8 @@
       },
       "bot_prs": {
         "count": 2,
-        "median_age_days": 45.3,
-        "oldest_age_days": 84,
+        "median_age_days": 46.3,
+        "oldest_age_days": 85,
         "buckets": {
           "30_90": 1,
           "91_365": 0,
@@ -6700,8 +6752,8 @@
       },
       "issues": {
         "count": 13,
-        "median_age_days": 2817.1,
-        "oldest_age_days": 3506.8,
+        "median_age_days": 2818.1,
+        "oldest_age_days": 3507.8,
         "buckets": {
           "30_90": 0,
           "91_365": 1,
@@ -6726,24 +6778,24 @@
       "last_release": {
         "tag": "v0.17.0",
         "published_at": "2026-07-10T16:39:15Z",
-        "age_days": 166.8
+        "age_days": 167.8
       },
       "unreleased": {
         "base_tag": "v0.17.0",
         "base_source": "release",
         "human_commits": 14,
         "bot_commits": 13,
-        "oldest_human_age_days": 156.4,
-        "oldest_bot_age_days": 166.9,
+        "oldest_human_age_days": 157.4,
+        "oldest_bot_age_days": 167.9,
         "lines_added": 657,
         "lines_deleted": 446
       },
       "dependencies": {
         "go_mod_changed_at": "2026-12-06T13:26:33Z",
-        "go_mod_age_days": 18,
+        "go_mod_age_days": 19,
         "go_mod_change_by_bot": true,
         "bot_pr_merged_at": "2026-12-06T13:26:34Z",
-        "bot_pr_merged_age_days": 18
+        "bot_pr_merged_age_days": 19
       }
     },
     {
@@ -6753,8 +6805,8 @@
       "default_branch": "main",
       "prs": {
         "count": 5,
-        "median_age_days": 40.9,
-        "oldest_age_days": 230,
+        "median_age_days": 41.9,
+        "oldest_age_days": 231,
         "buckets": {
           "30_90": 3,
           "91_365": 1,
@@ -6775,8 +6827,8 @@
       },
       "bot_prs": {
         "count": 2,
-        "median_age_days": 23.1,
-        "oldest_age_days": 23.1,
+        "median_age_days": 24.1,
+        "oldest_age_days": 24.1,
         "buckets": {
           "30_90": 0,
           "91_365": 0,
@@ -6789,8 +6841,8 @@
       },
       "issues": {
         "count": 3,
-        "median_age_days": 2161.9,
-        "oldest_age_days": 2171.6,
+        "median_age_days": 2162.9,
+        "oldest_age_days": 2172.6,
         "buckets": {
           "30_90": 0,
           "91_365": 0,
@@ -6815,24 +6867,24 @@
       "last_release": {
         "tag": "v0.12.1",
         "published_at": "2026-04-12T18:29:06Z",
-        "age_days": 255.8
+        "age_days": 256.8
       },
       "unreleased": {
         "base_tag": "v0.12.1",
         "base_source": "release",
         "human_commits": 18,
         "bot_commits": 5,
-        "oldest_human_age_days": 219.2,
-        "oldest_bot_age_days": 56.1,
+        "oldest_human_age_days": 220.2,
+        "oldest_bot_age_days": 57.1,
         "lines_added": 227,
         "lines_deleted": 175
       },
       "dependencies": {
         "go_mod_changed_at": "2026-11-02T14:40:15Z",
-        "go_mod_age_days": 52,
+        "go_mod_age_days": 53,
         "go_mod_change_by_bot": true,
         "bot_pr_merged_at": "2026-11-02T14:40:16Z",
-        "bot_pr_merged_age_days": 52
+        "bot_pr_merged_age_days": 53
       }
     },
     {
@@ -6842,8 +6894,8 @@
       "default_branch": "main",
       "prs": {
         "count": 2,
-        "median_age_days": 6.9,
-        "oldest_age_days": 9.5,
+        "median_age_days": 5.4,
+        "oldest_age_days": 10.5,
         "buckets": {
           "30_90": 0,
           "91_365": 0,
@@ -6863,23 +6915,20 @@
         }
       },
       "bot_prs": {
-        "count": 1,
-        "median_age_days": 1,
-        "oldest_age_days": 1,
+        "count": 0,
+        "median_age_days": null,
+        "oldest_age_days": null,
         "buckets": {
           "30_90": 0,
           "91_365": 0,
           "over_365": 0,
-          "under_30": 1
+          "under_30": 0
         }
-      },
-      "bot_authors": {
-        "dependabot": 1
       },
       "issues": {
         "count": 10,
-        "median_age_days": 801.3,
-        "oldest_age_days": 1357.7,
+        "median_age_days": 802.3,
+        "oldest_age_days": 1358.7,
         "buckets": {
           "30_90": 0,
           "91_365": 1,
@@ -6891,36 +6940,36 @@
         "sections": {
           "approve": 1,
           "author": 0,
-          "bot": 1,
-          "ci": 1,
+          "bot": 0,
+          "ci": 0,
           "draft": 0,
           "merge": 0,
           "quick": 0,
           "rebase": 0,
-          "review": 0
+          "review": 1
         },
-        "actionable": 1
+        "actionable": 2
       },
       "last_release": {
         "tag": "1.7.0",
         "published_at": "2026-10-06T02:39:26Z",
-        "age_days": 79.4
+        "age_days": 80.4
       },
       "unreleased": {
         "base_tag": "1.7.0",
         "base_source": "release",
-        "human_commits": 13,
-        "bot_commits": 54,
-        "oldest_human_age_days": 79.6,
-        "oldest_bot_age_days": 76.5,
-        "lines_added": 1345291,
-        "lines_deleted": 1545521
+        "human_commits": 14,
+        "bot_commits": 55,
+        "oldest_human_age_days": 80.6,
+        "oldest_bot_age_days": 77.5,
+        "lines_added": 1345318,
+        "lines_deleted": 1545529
       },
       "dependencies": {
         "go_mod_changed_at": null,
         "go_mod_age_days": null,
         "go_mod_change_by_bot": false,
-        "bot_pr_merged_at": "2026-12-23T15:03:51Z",
+        "bot_pr_merged_at": "2026-12-24T14:38:49Z",
         "bot_pr_merged_age_days": 1
       },
       "dependencies_note": "no commits touch go.mod"
@@ -6932,8 +6981,8 @@
       "default_branch": "master",
       "prs": {
         "count": 2,
-        "median_age_days": 41.2,
-        "oldest_age_days": 54.4,
+        "median_age_days": 42.2,
+        "oldest_age_days": 55.4,
         "buckets": {
           "30_90": 1,
           "91_365": 0,
@@ -6965,8 +7014,8 @@
       },
       "issues": {
         "count": 6,
-        "median_age_days": 759.7,
-        "oldest_age_days": 2592.9,
+        "median_age_days": 760.7,
+        "oldest_age_days": 2593.9,
         "buckets": {
           "30_90": 0,
           "91_365": 0,
@@ -6991,24 +7040,24 @@
       "last_release": {
         "tag": "v0.18.0",
         "published_at": "2026-10-22T17:50:49Z",
-        "age_days": 62.8
+        "age_days": 63.8
       },
       "unreleased": {
         "base_tag": "v0.18.0",
         "base_source": "release",
         "human_commits": 8,
         "bot_commits": 3,
-        "oldest_human_age_days": 55.8,
-        "oldest_bot_age_days": 44.8,
+        "oldest_human_age_days": 56.8,
+        "oldest_bot_age_days": 45.8,
         "lines_added": 74,
         "lines_deleted": 78
       },
       "dependencies": {
         "go_mod_changed_at": "2026-12-18T16:13:29Z",
-        "go_mod_age_days": 5.9,
+        "go_mod_age_days": 6.9,
         "go_mod_change_by_bot": true,
         "bot_pr_merged_at": "2026-12-18T16:13:30Z",
-        "bot_pr_merged_age_days": 5.9
+        "bot_pr_merged_age_days": 6.9
       }
     },
     {
@@ -7018,8 +7067,8 @@
       "default_branch": "main",
       "prs": {
         "count": 23,
-        "median_age_days": 35.9,
-        "oldest_age_days": 705.5,
+        "median_age_days": 36.9,
+        "oldest_age_days": 706.5,
         "buckets": {
           "30_90": 8,
           "91_365": 3,
@@ -7029,8 +7078,8 @@
       },
       "draft_prs": {
         "count": 1,
-        "median_age_days": 6.1,
-        "oldest_age_days": 6.1,
+        "median_age_days": 7.1,
+        "oldest_age_days": 7.1,
         "buckets": {
           "30_90": 0,
           "91_365": 0,
@@ -7051,8 +7100,8 @@
       },
       "issues": {
         "count": 95,
-        "median_age_days": 1642,
-        "oldest_age_days": 3960.8,
+        "median_age_days": 1643,
+        "oldest_age_days": 3961.8,
         "buckets": {
           "30_90": 2,
           "91_365": 3,
@@ -7077,24 +7126,24 @@
       "last_release": {
         "tag": "v0.21.0",
         "published_at": "2026-10-22T17:50:18Z",
-        "age_days": 62.8
+        "age_days": 63.8
       },
       "unreleased": {
         "base_tag": "v0.21.0",
         "base_source": "release",
         "human_commits": 27,
         "bot_commits": 5,
-        "oldest_human_age_days": 62.8,
-        "oldest_bot_age_days": 44.2,
+        "oldest_human_age_days": 63.8,
+        "oldest_bot_age_days": 45.2,
         "lines_added": 647,
         "lines_deleted": 152
       },
       "dependencies": {
         "go_mod_changed_at": "2026-12-16T14:57:49Z",
-        "go_mod_age_days": 8,
+        "go_mod_age_days": 9,
         "go_mod_change_by_bot": true,
         "bot_pr_merged_at": "2026-12-17T14:27:08Z",
-        "bot_pr_merged_age_days": 7
+        "bot_pr_merged_age_days": 8
       }
     },
     {
@@ -7104,19 +7153,19 @@
       "default_branch": "master",
       "prs": {
         "count": 133,
-        "median_age_days": 147,
-        "oldest_age_days": 1879.6,
+        "median_age_days": 148,
+        "oldest_age_days": 1880.6,
         "buckets": {
-          "30_90": 25,
+          "30_90": 26,
           "91_365": 47,
           "over_365": 38,
-          "under_30": 23
+          "under_30": 22
         }
       },
       "draft_prs": {
         "count": 7,
-        "median_age_days": 744.5,
-        "oldest_age_days": 1087.8,
+        "median_age_days": 745.5,
+        "oldest_age_days": 1088.8,
         "buckets": {
           "30_90": 0,
           "91_365": 2,
@@ -7126,8 +7175,8 @@
       },
       "bot_prs": {
         "count": 6,
-        "median_age_days": 22.9,
-        "oldest_age_days": 22.9,
+        "median_age_days": 23.9,
+        "oldest_age_days": 23.9,
         "buckets": {
           "30_90": 0,
           "91_365": 0,
@@ -7140,8 +7189,8 @@
       },
       "issues": {
         "count": 229,
-        "median_age_days": 1401.3,
-        "oldest_age_days": 3989.6,
+        "median_age_days": 1402.3,
+        "oldest_age_days": 3990.6,
         "buckets": {
           "30_90": 9,
           "91_365": 27,
@@ -7151,39 +7200,39 @@
       },
       "triage": {
         "sections": {
-          "approve": 32,
+          "approve": 31,
           "author": 8,
           "bot": 6,
-          "ci": 14,
+          "ci": 15,
           "draft": 7,
           "merge": 0,
-          "quick": 12,
+          "quick": 13,
           "rebase": 46,
-          "review": 21
+          "review": 20
         },
-        "actionable": 65
+        "actionable": 64
       },
       "last_release": {
         "tag": "v1.13.1",
         "published_at": "2026-11-19T20:29:54Z",
-        "age_days": 34.7
+        "age_days": 35.7
       },
       "unreleased": {
         "base_tag": "v1.13.1",
         "base_source": "release",
         "human_commits": 7,
         "bot_commits": 1,
-        "oldest_human_age_days": 21.1,
-        "oldest_bot_age_days": 24.1,
+        "oldest_human_age_days": 22.1,
+        "oldest_bot_age_days": 25.1,
         "lines_added": 104,
         "lines_deleted": 105
       },
       "dependencies": {
         "go_mod_changed_at": "2026-12-19T17:04:10Z",
-        "go_mod_age_days": 4.9,
+        "go_mod_age_days": 5.9,
         "go_mod_change_by_bot": false,
         "bot_pr_merged_at": "2026-11-18T09:11:08Z",
-        "bot_pr_merged_age_days": 36.2
+        "bot_pr_merged_age_days": 37.2
       }
     },
     {
@@ -7193,13 +7242,13 @@
       "default_branch": "main",
       "prs": {
         "count": 29,
-        "median_age_days": 52.1,
-        "oldest_age_days": 1008.1,
+        "median_age_days": 53.1,
+        "oldest_age_days": 1009.1,
         "buckets": {
-          "30_90": 7,
+          "30_90": 8,
           "91_365": 6,
           "over_365": 6,
-          "under_30": 10
+          "under_30": 9
         }
       },
       "draft_prs": {
@@ -7226,8 +7275,8 @@
       },
       "issues": {
         "count": 91,
-        "median_age_days": 1548.3,
-        "oldest_age_days": 4012.3,
+        "median_age_days": 1549.3,
+        "oldest_age_days": 4013.3,
         "buckets": {
           "30_90": 3,
           "91_365": 4,
@@ -7252,24 +7301,24 @@
       "last_release": {
         "tag": "v0.31.0",
         "published_at": "2026-10-25T14:39:00Z",
-        "age_days": 59.9
+        "age_days": 60.9
       },
       "unreleased": {
         "base_tag": "v0.31.0",
         "base_source": "release",
         "human_commits": 13,
         "bot_commits": 2,
-        "oldest_human_age_days": 55.9,
-        "oldest_bot_age_days": 44,
+        "oldest_human_age_days": 56.9,
+        "oldest_bot_age_days": 45,
         "lines_added": 158,
         "lines_deleted": 176
       },
       "dependencies": {
         "go_mod_changed_at": "2026-12-01T08:27:13Z",
-        "go_mod_age_days": 23.2,
+        "go_mod_age_days": 24.2,
         "go_mod_change_by_bot": true,
         "bot_pr_merged_at": "2026-12-01T08:27:14Z",
-        "bot_pr_merged_age_days": 23.2
+        "bot_pr_merged_age_days": 24.2
       }
     },
     {
@@ -7278,14 +7327,14 @@
       "mine": false,
       "default_branch": "master",
       "prs": {
-        "count": 14,
-        "median_age_days": 21.6,
-        "oldest_age_days": 126.3,
+        "count": 16,
+        "median_age_days": 19.1,
+        "oldest_age_days": 127.3,
         "buckets": {
           "30_90": 3,
           "91_365": 2,
           "over_365": 0,
-          "under_30": 9
+          "under_30": 11
         }
       },
       "draft_prs": {
@@ -7312,8 +7361,8 @@
       },
       "issues": {
         "count": 22,
-        "median_age_days": 1474.3,
-        "oldest_age_days": 2878.8,
+        "median_age_days": 1475.3,
+        "oldest_age_days": 2879.8,
         "buckets": {
           "30_90": 1,
           "91_365": 0,
@@ -7323,7 +7372,7 @@
       },
       "triage": {
         "sections": {
-          "approve": 7,
+          "approve": 9,
           "author": 0,
           "bot": 0,
           "ci": 0,
@@ -7333,29 +7382,29 @@
           "rebase": 6,
           "review": 1
         },
-        "actionable": 8
+        "actionable": 10
       },
       "last_release": {
         "tag": "v0.31.0",
         "published_at": "2026-09-02T13:29:16Z",
-        "age_days": 113
+        "age_days": 114
       },
       "unreleased": {
         "base_tag": "v0.31.0",
         "base_source": "release",
         "human_commits": 24,
         "bot_commits": 8,
-        "oldest_human_age_days": 80.4,
-        "oldest_bot_age_days": 114.1,
+        "oldest_human_age_days": 81.4,
+        "oldest_bot_age_days": 115.1,
         "lines_added": 1667,
         "lines_deleted": 158
       },
       "dependencies": {
         "go_mod_changed_at": "2026-12-17T11:00:02Z",
-        "go_mod_age_days": 7.1,
+        "go_mod_age_days": 8.1,
         "go_mod_change_by_bot": true,
         "bot_pr_merged_at": "2026-12-21T08:52:25Z",
-        "bot_pr_merged_age_days": 3.2
+        "bot_pr_merged_age_days": 4.2
       }
     }
   ]
