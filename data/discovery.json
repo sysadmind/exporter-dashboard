@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T13:58:16.910199306Z",
+  "generated_at": "2026-12-26T13:20:25.289793756Z",
   "repos": [
     {
       "owner": "prometheus-community",
@@ -106,7 +106,7 @@
       "fork": false,
       "language": "Mustache",
       "description": "Prometheus community Helm charts",
-      "pushed_at": "2026-12-25T12:27:57Z",
+      "pushed_at": "2026-12-25T19:29:45Z",
       "included": false,
       "reason": "name does not end in _exporter or -exporter"
     },
@@ -312,7 +312,7 @@
       "fork": false,
       "language": "Rust",
       "description": "[EXPERIMENTAL] Highly scalable, object-storage based, columnar, distributed Prometheus. CNCF multi vendor metrics database with rich monitoring capabilities: 100% compliant APIs, collection, storage, alerting, recording and querying.",
-      "pushed_at": "2026-12-25T12:36:56Z",
+      "pushed_at": "2026-12-26T11:44:38Z",
       "included": false,
       "reason": "name does not end in _exporter or -exporter"
     },
@@ -334,7 +334,7 @@
       "fork": false,
       "language": "Rust",
       "description": "A Rust implementation of PromQL",
-      "pushed_at": "2026-12-25T13:27:22Z",
+      "pushed_at": "2026-12-26T10:21:33Z",
       "included": false,
       "reason": "name does not end in _exporter or -exporter"
     },
@@ -454,7 +454,7 @@
       "fork": false,
       "language": "Go",
       "description": "A Prometheus exporter that exposes Windows system and application metrics.",
-      "pushed_at": "2026-12-24T01:39:57Z",
+      "pushed_at": "2026-12-25T22:39:06Z",
       "included": true,
       "reason": "name ends in exporter"
     },
@@ -561,7 +561,7 @@
       "fork": false,
       "language": "Java",
       "description": "Prometheus instrumentation library for JVM applications",
-      "pushed_at": "2026-12-25T04:14:07Z",
+      "pushed_at": "2026-12-26T04:13:00Z",
       "included": false,
       "reason": "name does not end in _exporter or -exporter"
     },
@@ -889,7 +889,7 @@
       "fork": false,
       "language": "Go",
       "description": "procfs provides functions to retrieve system, kernel and process metrics from the pseudo-filesystem proc.",
-      "pushed_at": "2026-12-17T10:50:21Z",
+      "pushed_at": "2026-12-26T10:10:07Z",
       "included": false,
       "reason": "name does not end in _exporter or -exporter"
     },

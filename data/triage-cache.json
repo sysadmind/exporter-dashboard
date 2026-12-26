@@ -524,9 +524,8 @@
      "first_timer": false
     },
     "1446": {
-     "updated_at": "2026-12-22T18:08:26Z",
-     "last_maintainer": "2026-12-22T17:49:14Z",
-     "waiting_since": "2026-12-22T17:56:24Z",
+     "updated_at": "2026-12-26T04:51:39Z",
+     "last_maintainer": "2026-12-26T04:51:39Z",
      "current_approval": false,
      "unsigned": false,
      "unresolved": 1,
@@ -567,11 +566,11 @@
      "first_timer": false
     },
     "1487": {
-     "updated_at": "2026-12-14T08:48:38Z",
+     "updated_at": "2026-12-26T09:35:30Z",
      "waiting_since": "2026-12-01T10:42:45Z",
      "current_approval": false,
      "unsigned": false,
-     "unresolved": 0,
+     "unresolved": 2,
      "first_timer": false
     },
     "1489": {
@@ -600,7 +599,7 @@
      "first_timer": false
     },
     "1495": {
-     "updated_at": "2026-12-24T23:27:15Z",
+     "updated_at": "2026-12-26T01:03:35Z",
      "waiting_since": "2026-12-10T05:36:35Z",
      "current_approval": false,
      "unsigned": false,
@@ -680,7 +679,7 @@
      "first_timer": false
     },
     "1513": {
-     "updated_at": "2026-12-25T00:57:07Z",
+     "updated_at": "2026-12-25T20:18:51Z",
      "waiting_since": "2026-12-23T13:43:53Z",
      "current_approval": false,
      "unsigned": false,
@@ -714,6 +713,38 @@
     "1521": {
      "updated_at": "2026-12-25T08:56:16Z",
      "waiting_since": "2026-12-25T08:56:03Z",
+     "current_approval": false,
+     "unsigned": false,
+     "unresolved": 0,
+     "first_timer": false
+    },
+    "1522": {
+     "updated_at": "2026-12-25T15:19:14Z",
+     "waiting_since": "2026-12-25T15:19:14Z",
+     "current_approval": false,
+     "unsigned": false,
+     "unresolved": 0,
+     "first_timer": false
+    },
+    "1523": {
+     "updated_at": "2026-12-26T10:20:46Z",
+     "waiting_since": "2026-12-25T16:01:58Z",
+     "current_approval": false,
+     "unsigned": true,
+     "unresolved": 0,
+     "first_timer": false
+    },
+    "1524": {
+     "updated_at": "2026-12-26T10:51:24Z",
+     "waiting_since": "2026-12-26T10:29:32Z",
+     "current_approval": false,
+     "unsigned": true,
+     "unresolved": 0,
+     "first_timer": false
+    },
+    "1525": {
+     "updated_at": "2026-12-26T11:18:34Z",
+     "waiting_since": "2026-12-26T11:18:34Z",
      "current_approval": false,
      "unsigned": false,
      "unresolved": 0,
