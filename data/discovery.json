@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T16:52:37.919679673Z",
+  "generated_at": "2026-12-29T15:09:48.843042381Z",
   "repos": [
     {
       "owner": "prometheus-community",
@@ -19,7 +19,7 @@
       "fork": false,
       "language": "Python",
       "description": "Ansible Collection for Prometheus",
-      "pushed_at": "2026-12-22T00:32:35Z",
+      "pushed_at": "2026-12-29T01:05:00Z",
       "included": false,
       "reason": "name does not end in _exporter or -exporter"
     },
@@ -106,7 +106,7 @@
       "fork": false,
       "language": "Mustache",
       "description": "Prometheus community Helm charts",
-      "pushed_at": "2026-12-28T15:21:36Z",
+      "pushed_at": "2026-12-29T09:30:34Z",
       "included": false,
       "reason": "name does not end in _exporter or -exporter"
     },
@@ -171,7 +171,7 @@
       "fork": false,
       "language": "TypeScript",
       "description": "PromQL support for the Monaco code editor",
-      "pushed_at": "2026-12-21T14:01:42Z",
+      "pushed_at": "2026-12-29T14:33:28Z",
       "included": false,
       "reason": "name does not end in _exporter or -exporter"
     },
@@ -312,7 +312,7 @@
       "fork": false,
       "language": "Rust",
       "description": "[EXPERIMENTAL] Highly scalable, object-storage based, columnar, distributed Prometheus. CNCF multi vendor metrics database with rich monitoring capabilities: 100% compliant APIs, collection, storage, alerting, recording and querying.",
-      "pushed_at": "2026-12-28T08:22:25Z",
+      "pushed_at": "2026-12-29T14:30:21Z",
       "included": false,
       "reason": "name does not end in _exporter or -exporter"
     },
@@ -345,7 +345,7 @@
       "fork": false,
       "language": "Go",
       "description": "Making SLOs with Prometheus manageable, accessible, and easy to use for everyone!",
-      "pushed_at": "2026-12-28T13:41:22Z",
+      "pushed_at": "2026-12-29T10:54:55Z",
       "included": false,
       "reason": "name does not end in _exporter or -exporter"
     },
@@ -422,7 +422,7 @@
       "fork": false,
       "language": "Rust",
       "description": "[EXPERIMENTAL] Prometheus TSDB in Rust.",
-      "pushed_at": "2026-12-24T14:14:27Z",
+      "pushed_at": "2026-12-29T13:34:06Z",
       "included": false,
       "reason": "name does not end in _exporter or -exporter"
     },
@@ -454,7 +454,7 @@
       "fork": false,
       "language": "Go",
       "description": "A Prometheus exporter that exposes Windows system and application metrics.",
-      "pushed_at": "2026-12-28T16:14:02Z",
+      "pushed_at": "2026-12-28T18:30:38Z",
       "included": true,
       "reason": "name ends in exporter"
     },
@@ -561,7 +561,7 @@
       "fork": false,
       "language": "Java",
       "description": "Prometheus instrumentation library for JVM applications",
-      "pushed_at": "2026-12-28T04:15:01Z",
+      "pushed_at": "2026-12-29T15:00:07Z",
       "included": false,
       "reason": "name does not end in _exporter or -exporter"
     },
@@ -952,7 +952,7 @@
       "fork": false,
       "language": "Go",
       "description": "The Prometheus monitoring system and time series database.",
-      "pushed_at": "2026-12-28T01:41:41Z",
+      "pushed_at": "2026-12-29T13:04:22Z",
       "included": false,
       "reason": "name does not end in _exporter or -exporter"
     },

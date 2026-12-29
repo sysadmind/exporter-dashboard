@@ -206,7 +206,7 @@
      "first_timer": false
     },
     "1299": {
-     "updated_at": "2026-12-28T16:19:08Z",
+     "updated_at": "2026-12-29T04:29:38Z",
      "waiting_since": "2026-12-14T04:20:21Z",
      "current_approval": false,
      "unsigned": false,
@@ -488,19 +488,12 @@
   "prometheus-community/postgres_exporter": {
    "maintainers": "arthursens,superq,sysadmind,wrouesnel",
    "prs": {
-    "1168": {
-     "updated_at": "2026-09-11T14:49:14Z",
-     "last_maintainer": "2026-09-11T14:49:14Z",
+    "1188": {
+     "updated_at": "2026-12-29T10:36:35Z",
+     "last_maintainer": "2026-12-21T14:47:32Z",
+     "waiting_since": "2026-12-29T09:08:39Z",
      "current_approval": false,
      "unsigned": false,
-     "unresolved": 2,
-     "first_timer": false
-    },
-    "1188": {
-     "updated_at": "2026-12-21T14:47:32Z",
-     "last_maintainer": "2026-12-21T14:47:32Z",
-     "current_approval": false,
-     "unsigned": true,
      "unresolved": 1,
      "first_timer": false
     },
@@ -511,14 +504,6 @@
      "current_approval": false,
      "unsigned": false,
      "unresolved": 0,
-     "first_timer": false
-    },
-    "1315": {
-     "updated_at": "2026-09-10T14:32:55Z",
-     "last_maintainer": "2026-09-10T14:32:55Z",
-     "current_approval": false,
-     "unsigned": false,
-     "unresolved": 2,
      "first_timer": false
     },
     "1317": {
@@ -540,8 +525,9 @@
      "first_timer": false
     },
     "1397": {
-     "updated_at": "2026-12-28T03:37:53Z",
+     "updated_at": "2026-12-29T14:56:00Z",
      "last_maintainer": "2026-12-28T03:37:53Z",
+     "waiting_since": "2026-12-29T14:55:37Z",
      "current_approval": false,
      "unsigned": false,
      "unresolved": 1,
@@ -556,7 +542,7 @@
      "first_timer": false
     },
     "1446": {
-     "updated_at": "2026-12-26T19:50:45Z",
+     "updated_at": "2026-12-28T17:08:42Z",
      "last_maintainer": "2026-12-26T04:51:39Z",
      "waiting_since": "2026-12-26T19:50:45Z",
      "current_approval": false,
@@ -574,7 +560,7 @@
      "first_timer": false
     },
     "1463": {
-     "updated_at": "2026-12-21T05:16:12Z",
+     "updated_at": "2026-12-29T08:26:11Z",
      "waiting_since": "2026-11-17T17:48:47Z",
      "current_approval": false,
      "unsigned": false,
@@ -632,8 +618,8 @@
      "first_timer": false
     },
     "1500": {
-     "updated_at": "2026-12-26T16:25:18Z",
-     "waiting_since": "2026-12-14T10:06:01Z",
+     "updated_at": "2026-12-29T04:45:01Z",
+     "last_maintainer": "2026-12-29T04:45:00Z",
      "current_approval": false,
      "unsigned": false,
      "unresolved": 0,
@@ -642,14 +628,6 @@
     "1501": {
      "updated_at": "2026-12-28T04:06:48Z",
      "waiting_since": "2026-12-14T17:09:21Z",
-     "current_approval": false,
-     "unsigned": false,
-     "unresolved": 0,
-     "first_timer": false
-    },
-    "1502": {
-     "updated_at": "2026-12-19T09:42:36Z",
-     "waiting_since": "2026-12-15T16:26:31Z",
      "current_approval": false,
      "unsigned": false,
      "unresolved": 0,
