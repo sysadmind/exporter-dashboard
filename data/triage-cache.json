@@ -205,14 +205,6 @@
      "unresolved": 0,
      "first_timer": false
     },
-    "1299": {
-     "updated_at": "2026-12-29T04:29:38Z",
-     "waiting_since": "2026-12-14T04:20:21Z",
-     "current_approval": false,
-     "unsigned": false,
-     "unresolved": 1,
-     "first_timer": false
-    },
     "1300": {
      "updated_at": "2026-12-26T16:25:07Z",
      "waiting_since": "2026-12-14T09:11:58Z",
@@ -262,7 +254,7 @@
      "first_timer": false
     },
     "1308": {
-     "updated_at": "2026-12-28T02:31:35Z",
+     "updated_at": "2026-12-29T20:30:51Z",
      "waiting_since": "2026-12-28T02:31:35Z",
      "current_approval": false,
      "unsigned": false,
