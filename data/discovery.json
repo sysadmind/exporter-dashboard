@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T14:29:05.741668243Z",
+  "generated_at": "2026-12-31T14:40:39.403566302Z",
   "repos": [
     {
       "owner": "prometheus-community",
@@ -106,7 +106,7 @@
       "fork": false,
       "language": "Mustache",
       "description": "Prometheus community Helm charts",
-      "pushed_at": "2026-12-30T13:51:48Z",
+      "pushed_at": "2026-12-31T14:40:33Z",
       "included": false,
       "reason": "name does not end in _exporter or -exporter"
     },
@@ -117,7 +117,7 @@
       "fork": false,
       "language": "JavaScript",
       "description": "PromQL - a language grammar for Highlight.js",
-      "pushed_at": "2026-12-21T14:01:53Z",
+      "pushed_at": "2026-12-31T11:17:00Z",
       "included": false,
       "reason": "name does not end in _exporter or -exporter"
     },
@@ -171,7 +171,7 @@
       "fork": false,
       "language": "TypeScript",
       "description": "PromQL support for the Monaco code editor",
-      "pushed_at": "2026-12-29T14:33:28Z",
+      "pushed_at": "2026-12-31T11:15:30Z",
       "included": false,
       "reason": "name does not end in _exporter or -exporter"
     },
@@ -312,7 +312,7 @@
       "fork": false,
       "language": "Rust",
       "description": "[EXPERIMENTAL] Highly scalable, object-storage based, columnar, distributed Prometheus. CNCF multi vendor metrics database with rich monitoring capabilities: 100% compliant APIs, collection, storage, alerting, recording and querying.",
-      "pushed_at": "2026-12-30T13:58:31Z",
+      "pushed_at": "2026-12-31T13:20:47Z",
       "included": false,
       "reason": "name does not end in _exporter or -exporter"
     },
@@ -454,7 +454,7 @@
       "fork": false,
       "language": "Go",
       "description": "A Prometheus exporter that exposes Windows system and application metrics.",
-      "pushed_at": "2026-12-30T14:24:35Z",
+      "pushed_at": "2026-12-31T13:53:44Z",
       "included": true,
       "reason": "name ends in exporter"
     },
@@ -497,7 +497,7 @@
       "fork": false,
       "language": "Go",
       "description": "Prometheus Alertmanager",
-      "pushed_at": "2026-12-19T16:58:36Z",
+      "pushed_at": "2026-12-30T17:46:11Z",
       "included": false,
       "reason": "name does not end in _exporter or -exporter"
     },
@@ -561,7 +561,7 @@
       "fork": false,
       "language": "Java",
       "description": "Prometheus instrumentation library for JVM applications",
-      "pushed_at": "2026-12-30T05:34:52Z",
+      "pushed_at": "2026-12-31T04:13:37Z",
       "included": false,
       "reason": "name does not end in _exporter or -exporter"
     },
@@ -952,7 +952,7 @@
       "fork": false,
       "language": "Go",
       "description": "The Prometheus monitoring system and time series database.",
-      "pushed_at": "2026-12-30T02:44:29Z",
+      "pushed_at": "2026-12-31T10:24:22Z",
       "included": false,
       "reason": "name does not end in _exporter or -exporter"
     },
@@ -1040,7 +1040,7 @@
       "fork": false,
       "language": "Rust",
       "description": "[EXPERIMENTAL] Prometheus and OpenMetrics scraping, service discovery, relabeling, and exposition format decoding in Rust.",
-      "pushed_at": "2026-12-30T13:58:18Z",
+      "pushed_at": "2026-12-31T14:18:16Z",
       "included": false,
       "reason": "name does not end in _exporter or -exporter"
     },
